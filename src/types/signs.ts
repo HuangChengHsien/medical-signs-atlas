@@ -1,0 +1,60 @@
+export type SignCategory =
+  | "neurodevelopment"
+  | "neurological-exam"
+  | "pediatrics"
+  | "metabolic-electrolyte"
+  | "movement-disorders";
+
+export interface CategoryMeta {
+  id: SignCategory;
+  labelZh: string;
+  labelEn: string;
+  description: string;
+}
+
+export interface ConditionRef {
+  name: string;
+  zhName?: string;
+  aliases?: string[];
+}
+
+export interface VideoClip {
+  id: string;
+  youtubeId: string;
+  title: string;
+  startSeconds?: number;
+  endSeconds?: number;
+  note?: string;
+  channel?: string;
+  isCustom?: boolean;
+}
+
+export interface SignEntry {
+  id: string;
+  name: string;
+  zhName: string;
+  aliases: string[];
+  conditions: ConditionRef[];
+  categories: SignCategory[];
+  elicitation: string;
+  positiveFinding: string;
+  clinicalPearl: string;
+  youtubeSearchQuery: string;
+  videos: VideoClip[];
+  isCustom?: boolean;
+}
+
+export interface YouTubeSearchResult {
+  youtubeId: string;
+  title: string;
+  channelTitle: string;
+  thumbnailUrl: string;
+  publishedAt: string;
+  description: string;
+}
+
+export interface SearchMatch {
+  sign: SignEntry;
+  score: number;
+  matchReasons: string[];
+}
