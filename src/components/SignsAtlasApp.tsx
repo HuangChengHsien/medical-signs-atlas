@@ -26,9 +26,7 @@ export function SignsAtlasApp() {
   const [selectedCategory, setSelectedCategory] = useState<SignCategory | "all">(
     "all"
   );
-  const [selectedSignId, setSelectedSignId] = useState<string>(
-    INITIAL_SIGNS[0].id
-  );
+  const [selectedSignId, setSelectedSignId] = useState<string>("");
 
   const matches = useMemo(
     () => searchSigns(signs, query, selectedCategory),
@@ -180,7 +178,7 @@ export function SignsAtlasApp() {
             <aside className="space-y-2.5 lg:col-span-5 xl:col-span-4">
               <div className="flex items-center justify-between px-1 text-xs tabular-nums text-ink-muted">
                 <span>顯示 {matches.length} 筆徵象</span>
-                {query && <span>依關聯度排序</span>}
+                <span>{query ? "依關聯度排序" : "依 A–Z 排序"}</span>
               </div>
 
               <div className="space-y-2.5 lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto lg:pr-1">

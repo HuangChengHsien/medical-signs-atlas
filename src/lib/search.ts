@@ -4,6 +4,10 @@ function normalize(text: string): string {
   return text.toLowerCase().replace(/['’\-_]/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function compareByName(a: SignEntry, b: SignEntry): number {
+  return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+}
+
 export function searchSigns(
   signs: SignEntry[],
   rawQuery: string,
@@ -16,11 +20,13 @@ export function searchSigns(
 
   const query = normalize(rawQuery);
   if (!query) {
-    return filteredByCategory.map((sign) => ({
-      sign,
-      score: 0,
-      matchReasons: [],
-    }));
+    return [...filteredByCategory]
+      .sort(compareByName)
+      .map((sign) => ({
+        sign,
+        score: 0,
+        matchReasons: [],
+      }));
   }
 
   const tokens = query.split(" ").filter(Boolean);
@@ -111,5 +117,7 @@ export function searchSigns(
     });
   }
 
-  return results.sort((a, b) => b.score - a.score);
+  return results.sort(
+    (a, b) => b.score - a.score || compareByName(a.sign, b.sign)
+  );
 }
