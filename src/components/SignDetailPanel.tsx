@@ -10,42 +10,29 @@ import {
   formatSeconds,
 } from "@/lib/youtube";
 import type { SignEntry, VideoClip } from "@/types/signs";
-import { AddVideoModal } from "./AddVideoModal";
 import {
   ClockIcon,
   ExternalLinkIcon,
   PlayIcon,
-  PlusIcon,
   RotateCcwIcon,
-  SearchIcon,
   SparklesIcon,
-  TrashIcon,
   VideoIcon,
 } from "./Icons";
-import { YouTubeSearchPanel } from "./YouTubeSearchPanel";
 
 interface SignDetailPanelProps {
   sign: SignEntry;
   onSelectConditionSearch: (conditionName: string) => void;
-  onAddVideo: (signId: string, clip: VideoClip) => void;
-  onRemoveVideo: (signId: string, clipId: string) => void;
-  onDeleteCustomSign?: (signId: string) => void;
 }
 
 export function SignDetailPanel({
   sign,
   onSelectConditionSearch,
-  onAddVideo,
-  onRemoveVideo,
-  onDeleteCustomSign,
 }: SignDetailPanelProps) {
   const [selectedVideoId, setSelectedVideoId] = useState<string | null>(
     sign.videos[0]?.id ?? null
   );
   const [replayNonce, setReplayNonce] = useState(0);
   const [autoplay, setAutoplay] = useState(false);
-  const [showAddVideoModal, setShowAddVideoModal] = useState(false);
-  const [showYouTubeSearch, setShowYouTubeSearch] = useState(false);
 
   const activeVideo =
     sign.videos.find((v) => v.id === selectedVideoId) ?? sign.videos[0] ?? null;
@@ -58,13 +45,6 @@ export function SignDetailPanel({
 
   const handleReplay = () => {
     setAutoplay(true);
-    setReplayNonce((n) => n + 1);
-  };
-
-  const handleAddClip = (clip: VideoClip) => {
-    onAddVideo(sign.id, clip);
-    setSelectedVideoId(clip.id);
-    setAutoplay(false);
     setReplayNonce((n) => n + 1);
   };
 
@@ -105,17 +85,6 @@ export function SignDetailPanel({
               </p>
             )}
           </div>
-
-          {sign.isCustom && onDeleteCustomSign && (
-            <button
-              type="button"
-              onClick={() => onDeleteCustomSign(sign.id)}
-              className="inline-flex items-center gap-1 rounded-xl border border-crimson/30 px-3 py-1.5 text-xs font-medium text-crimson hover:bg-crimson/5"
-            >
-              <TrashIcon className="h-3.5 w-3.5" />
-              刪除自訂徵象
-            </button>
-          )}
         </div>
 
         {/* Associated Conditions (Clickable for bidirectional search) */}
@@ -154,42 +123,7 @@ export function SignDetailPanel({
               {sign.videos.length} 支影片
             </span>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowYouTubeSearch((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                showYouTubeSearch
-                  ? "border-moss bg-moss text-paper"
-                  : "border-paper-border bg-white text-ink hover:bg-paper-subtle"
-              }`}
-            >
-              <SearchIcon className="h-3.5 w-3.5" />
-              搜尋 YouTube 影片
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowAddVideoModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-pediatrics px-3 py-1.5 text-xs font-medium text-white shadow-xs transition hover:bg-pediatrics-hover"
-            >
-              <PlusIcon className="h-3.5 w-3.5" />
-              貼上連結新增
-            </button>
-          </div>
         </div>
-
-        {showYouTubeSearch && (
-          <div className="mb-4">
-            <YouTubeSearchPanel
-              key={sign.id}
-              sign={sign}
-              onAddVideo={handleAddClip}
-              onOpenManualAdd={() => setShowAddVideoModal(true)}
-              onClose={() => setShowYouTubeSearch(false)}
-            />
-          </div>
-        )}
 
         {activeVideo ? (
           <div className="space-y-4">
@@ -311,25 +245,8 @@ export function SignDetailPanel({
                               ? ` – ${formatSeconds(clip.endSeconds)}`
                               : ""}
                           </span>
-                          {clip.isCustom && (
-                            <span className="rounded bg-terracotta-tint px-1.5 py-0.5 text-[10px] font-medium text-terracotta-deep">
-                              自訂
-                            </span>
-                          )}
                         </div>
                       </button>
-
-                      {clip.isCustom && (
-                        <button
-                          type="button"
-                          onClick={() => onRemoveVideo(sign.id, clip.id)}
-                          className="rounded-lg p-1.5 text-ink-muted hover:bg-crimson/10 hover:text-crimson"
-                          title="移除此自訂影片"
-                          aria-label="移除此自訂影片"
-                        >
-                          <TrashIcon className="h-3.5 w-3.5" />
-                        </button>
-                      )}
                     </div>
                   );
                 })}
@@ -340,10 +257,10 @@ export function SignDetailPanel({
           <div className="rounded-xl border border-dashed border-paper-border bg-paper px-6 py-10 text-center">
             <VideoIcon className="mx-auto h-8 w-8 text-ink-muted" />
             <p className="mt-3 text-sm font-medium text-ink">
-              此徵象尚未收錄內建影片片段
+              此徵象目前僅提供文字說明
             </p>
             <p className="mt-1 text-xs text-ink-muted">
-              為避免失效連結，你可以透過下方按鈕搜尋 YouTube 公開教學影片，或直接貼上精選網址與時間戳。
+              尚未收錄示範影片，你也可以直接前往 YouTube 搜尋相關公開教學影像。
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <a
@@ -355,14 +272,6 @@ export function SignDetailPanel({
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
                 在 YouTube 搜尋「{sign.name}」
               </a>
-              <button
-                type="button"
-                onClick={() => setShowAddVideoModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-pediatrics px-3.5 py-2 text-xs font-medium text-white hover:bg-pediatrics-hover"
-              >
-                <PlusIcon className="h-3.5 w-3.5" />
-                貼上 YouTube 連結加入
-              </button>
             </div>
           </div>
         )}
@@ -399,14 +308,6 @@ export function SignDetailPanel({
           {sign.clinicalPearl}
         </p>
       </div>
-
-      {showAddVideoModal && (
-        <AddVideoModal
-          sign={sign}
-          onClose={() => setShowAddVideoModal(false)}
-          onAdd={handleAddClip}
-        />
-      )}
     </div>
   );
 }
