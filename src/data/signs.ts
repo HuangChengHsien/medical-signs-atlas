@@ -1071,32 +1071,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
     clinicalPearl:
       "1 歲以前不應出現固定慣用手！6–7 個月若只用單手反應、另一手拳握無法張開，須高度懷疑偏癱型腦性麻痺（hemiplegic CP）或周產期腦中風（perinatal stroke）。（限清醒評估時使用，切勿於睡眠時覆蓋臉部。）",
     youtubeSearchQuery: "early hand preference hemiplegic cerebral palsy infant",
-    videos: [
-      {
-        id: "cloth-face-1",
-        youtubeId: "2PrJsnYW7wU",
-        title: "Infant Response When Cloth Covers Face",
-        channel: "Elliston Pediatrics",
-        startSeconds: 0,
-        note: "嬰兒臉部被輕布覆蓋時主動伸手移除之反應觀察",
-      },
-      {
-        id: "cloth-face-2",
-        youtubeId: "MDO6bijBRHs",
-        title: "Early Signs of Hemiplegic Cerebral Palsy or Pediatric Stroke",
-        channel: "CHASA",
-        startSeconds: 0,
-        note: "早期單側手部偏好與不對稱動作（偏癱型腦性麻痺警訊）實例",
-      },
-      {
-        id: "cloth-face-3",
-        youtubeId: "ijT1BK8nr3U",
-        title: "Atypical Development Baby Early Signs of Cerebral Palsy - Hands",
-        channel: "movementlesson",
-        startSeconds: 0,
-        note: "嬰兒雙手使用不對稱與早期腦性麻痺手部徵象解析",
-      },
-    ],
+    videos: [],
   },
   {
     id: "buttress-response",
