@@ -9,7 +9,6 @@ import {
   DownloadIcon,
   PlusIcon,
   SearchIcon,
-  StethoscopeIcon,
   UploadIcon,
   VideoIcon,
   XIcon,
@@ -191,20 +190,23 @@ export function SignsAtlasApp() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-paper-border bg-paper/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
-              <StethoscopeIcon className="h-5 w-5" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/column-pediatrics-icon.svg"
+              alt="兒科醫學議題圖示"
+              className="h-10 w-10 shrink-0"
+            />
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-slate-900">
+              <h1 className="text-lg font-bold tracking-tight text-ink">
                 Medical Signs Atlas
               </h1>
-              <p className="text-xs text-slate-500">
-                神經發展與臨床徵象影像圖譜 · {signs.length} 個徵象 · {totalVideos} 支影片
+              <p className="text-xs tabular-nums text-ink-muted">
+                兒科與小兒神經臨床徵象影像圖譜 · {signs.length} 個徵象 · {totalVideos} 支影片
               </p>
             </div>
           </div>
@@ -213,7 +215,7 @@ export function SignsAtlasApp() {
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-paper-border bg-white px-3 py-2 text-xs font-medium text-ink hover:bg-paper-subtle"
               title="匯出目前資料庫為 JSON"
             >
               <DownloadIcon className="h-3.5 w-3.5" />
@@ -222,7 +224,7 @@ export function SignsAtlasApp() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-paper-border bg-white px-3 py-2 text-xs font-medium text-ink hover:bg-paper-subtle"
               title="從 JSON 檔匯入"
             >
               <UploadIcon className="h-3.5 w-3.5" />
@@ -238,7 +240,7 @@ export function SignsAtlasApp() {
             <button
               type="button"
               onClick={() => setShowAddSignModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs hover:bg-teal-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-pediatrics px-3.5 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-pediatrics-hover"
             >
               <PlusIcon className="h-3.5 w-3.5" />
               新增徵象
@@ -248,22 +250,22 @@ export function SignsAtlasApp() {
       </header>
 
       {/* Search & Category Filter Bar */}
-      <section className="border-b border-slate-200 bg-white">
+      <section className="border-b border-paper-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
           <div className="relative">
-            <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+            <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="輸入疾病、徵象名稱或中英文別名（例如：hypocalcemia、低血鈣、Chvostek、Gowers、Moro、腦性麻痺）"
-              className="w-full rounded-2xl border border-slate-300 bg-slate-50/50 py-3.5 pl-12 pr-10 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/15"
+              className="w-full rounded-2xl border border-paper-border bg-paper/70 py-3.5 pl-12 pr-10 text-sm text-ink outline-none transition placeholder:text-ink-muted/75 focus:border-pediatrics focus:bg-white focus:ring-4 focus:ring-pediatrics/15"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-ink-muted hover:bg-paper-subtle hover:text-ink"
                 aria-label="清除搜尋"
               >
                 <XIcon className="h-4 w-4" />
@@ -273,13 +275,13 @@ export function SignsAtlasApp() {
 
           {/* Quick Example Search Chips */}
           <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-slate-400">快速試搜：</span>
+            <span className="text-ink-muted">快速試搜：</span>
             {QUICK_SEARCH_EXAMPLES.map((term) => (
               <button
                 key={term}
                 type="button"
                 onClick={() => setQuery(term)}
-                className="rounded-lg bg-slate-100 px-2.5 py-1 font-medium text-slate-600 transition hover:bg-teal-50 hover:text-teal-700"
+                className="rounded-lg bg-paper-subtle px-2.5 py-1 font-medium text-ink transition hover:bg-pediatrics-tint hover:text-pediatrics"
               >
                 {term}
               </button>
@@ -291,10 +293,10 @@ export function SignsAtlasApp() {
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium tabular-nums transition ${
                 selectedCategory === "all"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-moss text-paper shadow-xs"
+                  : "bg-paper-subtle text-ink hover:bg-paper-border/70"
               }`}
             >
               全部分類 ({categoryCounts.all})
@@ -306,10 +308,10 @@ export function SignsAtlasApp() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium tabular-nums transition ${
                     active
-                      ? "bg-teal-600 text-white shadow-xs"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-pediatrics text-white shadow-xs"
+                      : "bg-paper-subtle text-ink hover:bg-paper-border/70"
                   }`}
                 >
                   {cat.labelZh} ({categoryCounts[cat.id] ?? 0})
@@ -321,14 +323,14 @@ export function SignsAtlasApp() {
       </section>
 
       {/* Main Split Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
         {matches.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
-            <p className="text-base font-semibold text-slate-800">
+          <div className="rounded-2xl border border-paper-border bg-white px-6 py-16 text-center">
+            <p className="text-base font-semibold text-ink">
               找不到符合「{query}」的徵象
             </p>
-            <p className="mt-1.5 text-sm text-slate-500">
-              您可以清除篩選條件，或直接將此徵象與 YouTube 影片新增至圖譜中。
+            <p className="mt-1.5 text-sm text-ink-muted">
+              你可以清除篩選條件，或直接將此徵象與 YouTube 影片新增至圖譜中。
             </p>
             <div className="mt-5 flex justify-center gap-2">
               <button
@@ -337,14 +339,14 @@ export function SignsAtlasApp() {
                   setQuery("");
                   setSelectedCategory("all");
                 }}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-paper-border px-4 py-2 text-sm font-medium text-ink hover:bg-paper-subtle"
               >
                 重設搜尋
               </button>
               <button
                 type="button"
                 onClick={() => setShowAddSignModal(true)}
-                className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
+                className="rounded-xl bg-pediatrics px-4 py-2 text-sm font-medium text-white hover:bg-pediatrics-hover"
               >
                 新增徵象
               </button>
@@ -354,7 +356,7 @@ export function SignsAtlasApp() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left Column: Search Results List */}
             <aside className="space-y-2.5 lg:col-span-5 xl:col-span-4">
-              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+              <div className="flex items-center justify-between px-1 text-xs tabular-nums text-ink-muted">
                 <span>顯示 {matches.length} 筆徵象</span>
                 {query && <span>依關聯度排序</span>}
               </div>
@@ -369,24 +371,24 @@ export function SignsAtlasApp() {
                       onClick={() => setSelectedSignId(sign.id)}
                       className={`w-full rounded-2xl border p-4 text-left transition ${
                         isSelected
-                          ? "border-teal-500 bg-white shadow-sm ring-2 ring-teal-500/15"
-                          : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs"
+                          ? "border-pediatrics bg-white shadow-sm ring-2 ring-pediatrics/15"
+                          : "border-paper-border bg-white hover:border-pediatrics-border hover:shadow-xs"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h3 className="font-semibold text-slate-900">
+                          <h3 className="font-semibold text-ink">
                             {sign.name}
                           </h3>
-                          <p className="mt-0.5 text-xs text-slate-500">
+                          <p className="mt-0.5 text-xs text-ink-muted">
                             {sign.zhName}
                           </p>
                         </div>
                         <span
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums ${
                             sign.videos.length > 0
-                              ? "bg-teal-50 text-teal-700"
-                              : "bg-slate-100 text-slate-500"
+                              ? "bg-pediatrics-tint text-pediatrics"
+                              : "bg-paper-subtle text-ink-muted"
                           }`}
                         >
                           <VideoIcon className="h-3 w-3" />
@@ -399,7 +401,7 @@ export function SignsAtlasApp() {
                         {sign.conditions.slice(0, 3).map((cond) => (
                           <span
                             key={cond.name}
-                            className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600"
+                            className="rounded-md bg-paper-subtle px-2 py-0.5 text-[11px] text-ink-muted"
                           >
                             {cond.zhName ?? cond.name}
                           </span>
@@ -412,7 +414,7 @@ export function SignsAtlasApp() {
                           {matchReasons.map((reason) => (
                             <span
                               key={reason}
-                              className="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800"
+                              className="rounded-md bg-terracotta-tint px-2 py-0.5 text-[11px] font-medium text-terracotta-deep"
                             >
                               {reason}
                             </span>
@@ -421,7 +423,7 @@ export function SignsAtlasApp() {
                       )}
 
                       {/* Category labels */}
-                      <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px] text-slate-400">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px] text-ink-muted/85">
                         {sign.categories.map((c) => (
                           <span key={c}>#{CATEGORY_MAP[c]?.labelZh}</span>
                         ))}
@@ -452,6 +454,27 @@ export function SignsAtlasApp() {
         )}
       </main>
 
+      {/* Brand Footer */}
+      <footer className="mt-10 border-t border-paper-border bg-white/80">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="space-y-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/drhuang-lockup-horizontal-light.svg"
+              alt="黃正憲醫師 Dr. Huang Cheng-Hsien"
+              className="h-9 w-auto"
+            />
+            <p className="text-xs leading-relaxed text-ink-muted">
+              黃正憲醫師｜兒科醫師・台灣小兒神經醫學會認證小兒神經醫師・台灣睡眠醫學學會認證睡眠醫師
+            </p>
+          </div>
+          <div className="space-y-1 text-xs text-ink-muted sm:text-right">
+            <p className="font-medium text-ink">彎腰到孩子的高度看世界</p>
+            <p>本圖譜僅供醫學教學與臨床學習參考，不取代個別醫師之當面評估。</p>
+          </div>
+        </div>
+      </footer>
+
       {showAddSignModal && (
         <AddSignModal
           onClose={() => setShowAddSignModal(false)}
@@ -460,7 +483,7 @@ export function SignsAtlasApp() {
       )}
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg">
+        <div className="fixed bottom-5 right-5 z-50 rounded-xl bg-moss px-4 py-2.5 text-sm font-medium text-paper shadow-lg">
           {toast}
         </div>
       )}

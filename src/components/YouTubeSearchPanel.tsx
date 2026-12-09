@@ -98,7 +98,7 @@ export function YouTubeSearchPanel({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+    <div className="rounded-2xl border border-paper-border bg-paper p-4">
       <div className="mb-3 flex items-center justify-between">
         <div>
           <h3 className="text-sm font-semibold text-slate-900">
@@ -131,34 +131,34 @@ export function YouTubeSearchPanel({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+            className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
             placeholder="輸入 YouTube 搜尋關鍵字..."
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+          className="rounded-xl bg-moss px-4 py-2 text-sm font-medium text-paper hover:bg-ink disabled:opacity-50"
         >
           {loading ? "搜尋中..." : "搜尋"}
         </button>
       </form>
 
       {response && !response.configured && (
-        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
-          <p className="font-medium">尚未設定 YOUTUBE_API_KEY（可選用功能）</p>
-          <p className="mt-1 leading-relaxed text-amber-800">
+        <div className="mt-3 rounded-xl border border-terracotta/40 bg-terracotta-tint p-3.5 text-xs text-ink">
+          <p className="font-medium text-terracotta-deep">尚未設定 YOUTUBE_API_KEY（可選用功能）</p>
+          <p className="mt-1 leading-relaxed text-ink-muted">
             如需在站內直接列出 YouTube 搜尋結果，可在專案根目錄建立{" "}
-            <code className="rounded bg-amber-100 px-1 py-0.5">.env.local</code>{" "}
-            並填入 <code className="rounded bg-amber-100 px-1 py-0.5">YOUTUBE_API_KEY</code>
-            。目前您也可以直接前往 YouTube 搜尋，找到合適影片後貼上網址加入：
+            <code className="rounded bg-paper-subtle px-1 py-0.5">.env.local</code>{" "}
+            並填入 <code className="rounded bg-paper-subtle px-1 py-0.5">YOUTUBE_API_KEY</code>
+            。目前你也可以直接前往 YouTube 搜尋，找到合適影片後貼上網址加入：
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <a
               href={response.fallbackSearchUrl || buildYouTubeSearchUrl(query)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 font-medium text-white hover:bg-rose-700"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-crimson px-3 py-1.5 font-medium text-white hover:bg-crimson-hover"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               在 YouTube 搜尋「{query}」
@@ -166,7 +166,7 @@ export function YouTubeSearchPanel({
             <button
               type="button"
               onClick={onOpenManualAdd}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-paper-border bg-white px-3 py-1.5 font-medium text-ink hover:bg-paper-subtle"
             >
               <PlusIcon className="h-3.5 w-3.5" />
               貼上 YouTube 連結加入
@@ -222,8 +222,8 @@ export function YouTubeSearchPanel({
                     onClick={() => handleQuickAdd(item)}
                     className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium ${
                       alreadyAdded
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "bg-teal-600 text-white hover:bg-teal-700"
+                        ? "bg-pediatrics-tint text-pediatrics"
+                        : "bg-pediatrics text-white hover:bg-pediatrics-hover"
                     }`}
                   >
                     {alreadyAdded ? "已加入" : "加入此 Sign"}

@@ -112,20 +112,20 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
       aria-modal="true"
       aria-labelledby="add-sign-title"
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
-        <div className="sticky top-0 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-4">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-paper-border bg-white shadow-xl">
+        <div className="sticky top-0 flex items-center justify-between border-b border-paper-border/70 bg-white px-6 py-4">
           <div>
-            <h2 id="add-sign-title" className="text-lg font-semibold text-slate-900">
+            <h2 id="add-sign-title" className="text-lg font-semibold text-ink">
               新增臨床徵象（Sign）
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-muted">
               新增後會儲存於本機瀏覽器，並可隨時匯出 JSON 備份
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1.5 text-ink-muted hover:bg-paper-subtle hover:text-ink"
             aria-label="關閉"
           >
             <XIcon className="h-5 w-5" />
@@ -143,7 +143,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="例如：Hoffmann Sign"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
                 autoFocus
               />
             </div>
@@ -156,7 +156,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
                 value={zhName}
                 onChange={(e) => setZhName(e.target.value)}
                 placeholder="例如：霍夫曼氏徵象"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
               />
             </div>
           </div>
@@ -171,7 +171,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
                 value={conditionsInput}
                 onChange={(e) => setConditionsInput(e.target.value)}
                 placeholder="例如：Cervical Myelopathy(頸髓病變), UMN lesion"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
               />
             </div>
             <div>
@@ -183,7 +183,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
                 value={aliasesInput}
                 onChange={(e) => setAliasesInput(e.target.value)}
                 placeholder="例如：Hoffmann's reflex, finger flexor reflex"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
               />
             </div>
           </div>
@@ -202,8 +202,8 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
                     onClick={() => toggleCategory(cat.id)}
                     className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                       active
-                        ? "bg-teal-600 text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        ? "bg-pediatrics text-white"
+                        : "bg-paper-subtle text-ink hover:bg-paper-border/70"
                     }`}
                   >
                     {cat.labelZh}
@@ -222,7 +222,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
               value={elicitation}
               onChange={(e) => setElicitation(e.target.value)}
               placeholder="如何進行檢查或觀察..."
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
             />
           </div>
 
@@ -235,7 +235,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
               value={positiveFinding}
               onChange={(e) => setPositiveFinding(e.target.value)}
               placeholder="陽性反應的外觀與特徵..."
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
             />
           </div>
 
@@ -248,7 +248,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
               value={clinicalPearl}
               onChange={(e) => setClinicalPearl(e.target.value)}
               placeholder="鑑別診斷、年齡界線或容易混淆的重點..."
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
             />
           </div>
 
@@ -261,7 +261,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
             />
           </div>
 
@@ -281,7 +281,7 @@ export function AddSignModal({ onClose, onCreate }: AddSignModalProps) {
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-teal-700"
+              className="rounded-xl bg-pediatrics px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-pediatrics-hover"
             >
               建立徵象
             </button>

@@ -106,11 +106,11 @@ export function AddVideoModal({ sign, onClose, onAdd }: AddVideoModalProps) {
               value={urlInput}
               onChange={(e) => handleUrlChange(e.target.value)}
               placeholder="例如 https://www.youtube.com/watch?v=UIWS70nW7jo&t=12s"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
               autoFocus
             />
             {parsed && (
-              <div className="mt-2.5 flex items-center gap-3 rounded-xl border border-teal-200 bg-teal-50/70 p-2.5">
+              <div className="mt-2.5 flex items-center gap-3 rounded-xl border border-pediatrics-border bg-pediatrics-tint/70 p-2.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={buildThumbnailUrl(parsed.youtubeId)}
@@ -118,11 +118,11 @@ export function AddVideoModal({ sign, onClose, onAdd }: AddVideoModalProps) {
                   className="h-14 w-24 rounded-lg object-cover"
                 />
                 <div className="min-w-0 flex-1 text-xs">
-                  <div className="font-medium text-teal-800">
+                  <div className="font-medium text-pediatrics">
                     已解析影片 ID：{parsed.youtubeId}
                   </div>
                   {parsed.startSeconds !== undefined && (
-                    <div className="mt-0.5 text-teal-700">
+                    <div className="mt-0.5 text-pediatrics">
                       偵測到時間戳：{formatSeconds(parsed.startSeconds)}
                     </div>
                   )}
@@ -140,7 +140,7 @@ export function AddVideoModal({ sign, onClose, onAdd }: AddVideoModalProps) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder={`例如：${sign.name} 典型陽性反應`}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
             />
           </div>
 
@@ -154,7 +154,7 @@ export function AddVideoModal({ sign, onClose, onAdd }: AddVideoModalProps) {
                 value={startInput}
                 onChange={(e) => setStartInput(e.target.value)}
                 placeholder="例如 0:15 或 15"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
               />
             </div>
             <div>
@@ -166,7 +166,7 @@ export function AddVideoModal({ sign, onClose, onAdd }: AddVideoModalProps) {
                 value={endInput}
                 onChange={(e) => setEndInput(e.target.value)}
                 placeholder="例如 0:40 或 40"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
               />
             </div>
           </div>
@@ -180,7 +180,7 @@ export function AddVideoModal({ sign, onClose, onAdd }: AddVideoModalProps) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="例如：第 15 秒可見明顯嘴角向右上方抽動"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-pediatrics focus:ring-2 focus:ring-pediatrics/20"
             />
           </div>
 
@@ -200,7 +200,7 @@ export function AddVideoModal({ sign, onClose, onAdd }: AddVideoModalProps) {
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-teal-700"
+              className="rounded-xl bg-pediatrics px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-pediatrics-hover"
             >
               加入影片
             </button>

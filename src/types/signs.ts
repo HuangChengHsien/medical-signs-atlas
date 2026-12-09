@@ -3,7 +3,10 @@ export type SignCategory =
   | "neurological-exam"
   | "pediatrics"
   | "metabolic-electrolyte"
-  | "movement-disorders";
+  | "movement-disorders"
+  | "ophthalmology-brainstem"
+  | "neurocutaneous-cranial"
+  | "neuroimaging";
 
 export interface CategoryMeta {
   id: SignCategory;

@@ -1,4 +1,6 @@
 import type { CategoryMeta, SignEntry } from "@/types/signs";
+import { NEURO_EXAM_SIGNS } from "./neuroExamSigns";
+import { PEDIATRIC_NEUROLOGY_SIGNS } from "./pediatricNeurologySigns";
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -29,7 +31,25 @@ export const CATEGORIES: CategoryMeta[] = [
     id: "movement-disorders",
     labelZh: "動作與步態異常",
     labelEn: "Movement & Gait",
-    description: "痙攣、肌無力、陣攣與特殊癲癇痙攣型態",
+    description: "痙攣、肌無力、小腦共濟失調、巴金森氏症候群與特殊動作障礙",
+  },
+  {
+    id: "ophthalmology-brainstem",
+    labelZh: "眼科、顱內壓與腦幹",
+    labelEn: "Ophthalmology & Brainstem",
+    description: "眼球運動、瞳孔、眼底、顱內壓升高與腦幹反射徵象",
+  },
+  {
+    id: "neurocutaneous-cranial",
+    labelZh: "神經皮膚與頭顱外觀",
+    labelEn: "Neurocutaneous & Cranial",
+    description: "神經皮膚症候群斑塊、脊柱裂皮膚徵象與特殊頭顱及口腔外觀",
+  },
+  {
+    id: "neuroimaging",
+    labelZh: "神經影像學徵象",
+    labelEn: "Neuroimaging Signs",
+    description: "腦部 MRI 與頭顱 X 光之經典神經影像診斷徵象",
   },
 ];
 
@@ -354,7 +374,12 @@ export const INITIAL_SIGNS: SignEntry[] = [
         zhName: "核黃疸",
       },
     ],
-    categories: ["pediatrics", "neurological-exam", "neurodevelopment"],
+    categories: [
+      "ophthalmology-brainstem",
+      "pediatrics",
+      "neurological-exam",
+      "neurodevelopment",
+    ],
     elicitation:
       "自然觀察嬰兒平視或輕微改變頭部位置時的眼球位置。",
     positiveFinding:
@@ -490,7 +515,13 @@ export const INITIAL_SIGNS: SignEntry[] = [
     id: "scissoring-gait",
     name: "Scissoring Gait",
     zhName: "剪刀步態",
-    aliases: ["Scissor gait", "Spastic diplegia gait", "Adductor spasticity"],
+    aliases: [
+      "Scissoring",
+      "Scissor gait",
+      "Spastic diplegia gait",
+      "Adductor spasticity",
+      "剪刀腳",
+    ],
     conditions: [
       {
         name: "Spastic Diplegic Cerebral Palsy",
@@ -626,7 +657,14 @@ export const INITIAL_SIGNS: SignEntry[] = [
     id: "ventral-suspension",
     name: "Ventral Suspension",
     zhName: "腹部懸抱（Ventral Suspension）",
-    aliases: ["Inverted U sign", "Rag doll posture", "Landau suspension"],
+    aliases: [
+      "Inverted U sign",
+      "Inverted comma",
+      "Horizontal suspension",
+      "Rag doll posture",
+      "Landau suspension",
+      "倒逗號姿勢",
+    ],
     conditions: [
       {
         name: "Infantile Hypotonia",
@@ -647,7 +685,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
     elicitation:
       "檢查者以單手或雙手平托支撐嬰兒胸腹部，將其水平懸空抱起，觀察頭部、軀幹與四肢的抗重力姿勢。",
     positiveFinding:
-      "正常滿 1 個月嬰兒頭與軀幹可成一直線、四肢自然半屈曲；異常低張力時軀幹過軟下垂呈「倒 U 字型（inverted-U）」且頭肢無力垂落，異常高張力時下肢過度僵直伸展。",
+      "正常滿 1 個月嬰兒頭與軀幹可成一直線、四肢自然半屈曲；異常低張力時軀幹過軟下垂、頭部與四肢垂落呈「倒 U 字型 / 倒逗號姿勢（inverted-U / inverted comma）」；異常高張力或痙攣嬰兒則會出現頸部與雙腿持續過度伸展。",
     clinicalPearl:
       "與頭部牽引（head traction）同為評估 0–4 個月嬰兒軀幹肌張力的核心床邊檢查；到了 2–4 個月時，腹部懸抱應可見頭部明顯抬起、肩部與臀部外張。",
     youtubeSearchQuery: "ventral suspension newborn normal abnormal hypotonia",
@@ -1107,7 +1145,12 @@ export const INITIAL_SIGNS: SignEntry[] = [
     id: "parachute-reflex",
     name: "Parachute Reflex",
     zhName: "降落傘反射（Parachute Reflex）",
-    aliases: ["Downward parachute", "Protective parachute reaction"],
+    aliases: [
+      "Downward parachute",
+      "Protective parachute reaction",
+      "Wheelbarrow maneuver",
+      "推車測試",
+    ],
     conditions: [
       {
         name: "Normal Postural Reflex (Lifelong)",
@@ -1126,7 +1169,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
     ],
     categories: ["neurodevelopment", "pediatrics", "neurological-exam"],
     elicitation:
-      "雙手托住嬰兒胸腹部水平抱起，突然將其頭低臀高快速朝床面方向俯衝（保持安全距離不撞擊）。",
+      "雙手托住嬰兒胸腹部水平抱起，突然將其頭低臀高快速朝床面方向俯衝（保持安全距離不撞擊）；並可延伸以托住下肢讓雙手撐地前行的方式進行「推車測試（wheelbarrow maneuver）」。",
     positiveFinding:
       "雙手臂對稱向前伸直、手掌張開呈撐地保護姿勢，宛如張開降落傘。",
     clinicalPearl:
@@ -1194,4 +1237,6 @@ export const INITIAL_SIGNS: SignEntry[] = [
       },
     ],
   },
+  ...PEDIATRIC_NEUROLOGY_SIGNS,
+  ...NEURO_EXAM_SIGNS,
 ];

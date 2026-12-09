@@ -71,7 +71,7 @@ export function SignDetailPanel({
   return (
     <div className="space-y-5">
       {/* Header Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="rounded-2xl border border-paper-border bg-white p-6 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -81,26 +81,26 @@ export function SignDetailPanel({
                 return (
                   <span
                     key={catId}
-                    className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700"
+                    className="rounded-full bg-pediatrics-tint px-2.5 py-0.5 text-xs font-medium text-pediatrics"
                   >
                     {cat.labelZh}
                   </span>
                 );
               })}
               {sign.isCustom && (
-                <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
+                <span className="rounded-full bg-terracotta-tint px-2.5 py-0.5 text-xs font-medium text-terracotta-deep">
                   自訂徵象
                 </span>
               )}
             </div>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900">
+            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-ink">
               {sign.name}
             </h2>
-            <p className="mt-0.5 text-base font-medium text-slate-600">
+            <p className="mt-0.5 text-base font-medium text-ink-muted">
               {sign.zhName}
             </p>
             {sign.aliases.length > 0 && (
-              <p className="mt-1.5 text-xs text-slate-500">
+              <p className="mt-1.5 text-xs text-ink-muted">
                 別名：{sign.aliases.join(" / ")}
               </p>
             )}
@@ -110,7 +110,7 @@ export function SignDetailPanel({
             <button
               type="button"
               onClick={() => onDeleteCustomSign(sign.id)}
-              className="inline-flex items-center gap-1 rounded-xl border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
+              className="inline-flex items-center gap-1 rounded-xl border border-crimson/30 px-3 py-1.5 text-xs font-medium text-crimson hover:bg-crimson/5"
             >
               <TrashIcon className="h-3.5 w-3.5" />
               刪除自訂徵象
@@ -119,8 +119,8 @@ export function SignDetailPanel({
         </div>
 
         {/* Associated Conditions (Clickable for bidirectional search) */}
-        <div className="mt-4 border-t border-slate-100 pt-4">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="mt-4 border-t border-paper-border/70 pt-4">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
             關聯疾病與臨床狀態（點擊可反查相關徵象）
           </div>
           <div className="flex flex-wrap gap-2">
@@ -129,12 +129,12 @@ export function SignDetailPanel({
                 key={cond.name}
                 type="button"
                 onClick={() => onSelectConditionSearch(cond.name)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-paper-border bg-paper px-3 py-1.5 text-xs font-medium text-ink transition hover:border-pediatrics-border hover:bg-pediatrics-tint hover:text-pediatrics"
                 title={`搜尋所有與 ${cond.name} 相關的徵象`}
               >
                 <span>{cond.name}</span>
                 {cond.zhName && (
-                  <span className="text-slate-500">({cond.zhName})</span>
+                  <span className="text-ink-muted">({cond.zhName})</span>
                 )}
               </button>
             ))}
@@ -143,14 +143,14 @@ export function SignDetailPanel({
       </div>
 
       {/* Video Player Section */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="rounded-2xl border border-paper-border bg-white p-6 shadow-xs">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <VideoIcon className="h-4 w-4 text-teal-600" />
-            <h3 className="text-base font-semibold text-slate-900">
+            <VideoIcon className="h-4 w-4 text-pediatrics" />
+            <h3 className="text-base font-semibold text-ink">
               YouTube 臨床影像示範
             </h3>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+            <span className="rounded-full bg-paper-subtle px-2 py-0.5 text-xs font-medium tabular-nums text-ink-muted">
               {sign.videos.length} 支影片
             </span>
           </div>
@@ -161,8 +161,8 @@ export function SignDetailPanel({
               onClick={() => setShowYouTubeSearch((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                 showYouTubeSearch
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  ? "border-moss bg-moss text-paper"
+                  : "border-paper-border bg-white text-ink hover:bg-paper-subtle"
               }`}
             >
               <SearchIcon className="h-3.5 w-3.5" />
@@ -171,7 +171,7 @@ export function SignDetailPanel({
             <button
               type="button"
               onClick={() => setShowAddVideoModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-teal-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-pediatrics px-3 py-1.5 text-xs font-medium text-white shadow-xs transition hover:bg-pediatrics-hover"
             >
               <PlusIcon className="h-3.5 w-3.5" />
               貼上連結新增
@@ -194,7 +194,7 @@ export function SignDetailPanel({
         {activeVideo ? (
           <div className="space-y-4">
             {/* Embedded Iframe */}
-            <div className="overflow-hidden rounded-xl bg-slate-950 shadow-inner">
+            <div className="overflow-hidden rounded-xl bg-moss shadow-inner">
               <div className="aspect-video w-full">
                 <iframe
                   key={`${activeVideo.id}-${replayNonce}`}
@@ -212,20 +212,20 @@ export function SignDetailPanel({
             </div>
 
             {/* Active Video Controls & Metadata */}
-            <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-slate-50 p-3.5">
+            <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-paper p-3.5">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-semibold text-slate-900">
+                  <p className="text-sm font-semibold text-ink">
                     {activeVideo.title}
                   </p>
                   {activeVideo.channel && (
-                    <span className="rounded-md bg-slate-200/70 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                    <span className="rounded-md bg-paper-subtle px-2 py-0.5 text-[11px] font-medium text-ink-muted">
                       {activeVideo.channel}
                     </span>
                   )}
                   {activeVideo.startSeconds !== undefined &&
                     activeVideo.startSeconds > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-teal-100 px-2 py-0.5 text-xs font-medium text-teal-800">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-pediatrics-tint px-2 py-0.5 text-xs font-medium tabular-nums text-pediatrics">
                         <ClockIcon className="h-3 w-3" />
                         從 {formatSeconds(activeVideo.startSeconds)} 開始
                         {activeVideo.endSeconds
@@ -235,7 +235,7 @@ export function SignDetailPanel({
                     )}
                 </div>
                 {activeVideo.note && (
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                     {activeVideo.note}
                   </p>
                 )}
@@ -245,7 +245,7 @@ export function SignDetailPanel({
                 <button
                   type="button"
                   onClick={handleReplay}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  className="inline-flex items-center gap-1 rounded-lg border border-paper-border bg-white px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-paper-subtle"
                 >
                   <RotateCcwIcon className="h-3.5 w-3.5" />
                   重播片段
@@ -257,7 +257,7 @@ export function SignDetailPanel({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                  className="inline-flex items-center gap-1 rounded-lg border border-paper-border bg-white px-2.5 py-1.5 text-xs font-medium text-ink hover:border-crimson/30 hover:bg-crimson/5 hover:text-crimson"
                 >
                   <ExternalLinkIcon className="h-3.5 w-3.5" />
                   YouTube 開啟
@@ -275,14 +275,14 @@ export function SignDetailPanel({
                       key={clip.id}
                       className={`group flex items-center gap-3 rounded-xl border p-2.5 transition ${
                         isActive
-                          ? "border-teal-500 bg-teal-50/60 ring-1 ring-teal-500/20"
-                          : "border-slate-200 bg-white hover:border-slate-300"
+                          ? "border-pediatrics bg-pediatrics-tint/60 ring-1 ring-pediatrics/20"
+                          : "border-paper-border bg-white hover:border-pediatrics-border"
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => handleSelectVideo(clip)}
-                        className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-900"
+                        className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg bg-moss"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -300,10 +300,10 @@ export function SignDetailPanel({
                         onClick={() => handleSelectVideo(clip)}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <div className="truncate text-xs font-semibold text-slate-900">
+                        <div className="truncate text-xs font-semibold text-ink">
                           {clip.title}
                         </div>
-                        <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500">
+                        <div className="mt-1 flex items-center gap-1.5 text-[11px] tabular-nums text-ink-muted">
                           <ClockIcon className="h-3 w-3" />
                           <span>
                             {formatSeconds(clip.startSeconds ?? 0)}
@@ -312,7 +312,7 @@ export function SignDetailPanel({
                               : ""}
                           </span>
                           {clip.isCustom && (
-                            <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
+                            <span className="rounded bg-terracotta-tint px-1.5 py-0.5 text-[10px] font-medium text-terracotta-deep">
                               自訂
                             </span>
                           )}
@@ -323,7 +323,7 @@ export function SignDetailPanel({
                         <button
                           type="button"
                           onClick={() => onRemoveVideo(sign.id, clip.id)}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          className="rounded-lg p-1.5 text-ink-muted hover:bg-crimson/10 hover:text-crimson"
                           title="移除此自訂影片"
                           aria-label="移除此自訂影片"
                         >
@@ -337,20 +337,20 @@ export function SignDetailPanel({
             )}
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-10 text-center">
-            <VideoIcon className="mx-auto h-8 w-8 text-slate-400" />
-            <p className="mt-3 text-sm font-medium text-slate-800">
+          <div className="rounded-xl border border-dashed border-paper-border bg-paper px-6 py-10 text-center">
+            <VideoIcon className="mx-auto h-8 w-8 text-ink-muted" />
+            <p className="mt-3 text-sm font-medium text-ink">
               此徵象尚未收錄內建影片片段
             </p>
-            <p className="mt-1 text-xs text-slate-500">
-              為避免失效連結，您可以透過下方按鈕搜尋 YouTube 公開教學影片，或直接貼上精選網址與時間戳。
+            <p className="mt-1 text-xs text-ink-muted">
+              為避免失效連結，你可以透過下方按鈕搜尋 YouTube 公開教學影片，或直接貼上精選網址與時間戳。
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <a
                 href={buildYouTubeSearchUrl(sign.youtubeSearchQuery)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-crimson px-3.5 py-2 text-xs font-medium text-white hover:bg-crimson-hover"
               >
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
                 在 YouTube 搜尋「{sign.name}」
@@ -358,7 +358,7 @@ export function SignDetailPanel({
               <button
                 type="button"
                 onClick={() => setShowAddVideoModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-teal-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-pediatrics px-3.5 py-2 text-xs font-medium text-white hover:bg-pediatrics-hover"
               >
                 <PlusIcon className="h-3.5 w-3.5" />
                 貼上 YouTube 連結加入
@@ -370,32 +370,32 @@ export function SignDetailPanel({
 
       {/* Clinical Details */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-2xl border border-paper-border bg-white p-5 shadow-xs">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
             檢查與誘發方式（Elicitation）
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700">
+          <p className="mt-2 text-sm leading-relaxed text-ink">
             {sign.elicitation}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-2xl border border-paper-border bg-white p-5 shadow-xs">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
             陽性表現（Positive Finding）
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700">
+          <p className="mt-2 text-sm leading-relaxed text-ink">
             {sign.positiveFinding}
           </p>
         </div>
       </div>
 
       {/* Clinical Pearl */}
-      <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
-        <div className="flex items-center gap-2 text-amber-900">
-          <SparklesIcon className="h-4 w-4 text-amber-600" />
+      <div className="rounded-2xl border border-terracotta/40 bg-terracotta-tint p-5">
+        <div className="flex items-center gap-2 text-terracotta-deep">
+          <SparklesIcon className="h-4 w-4 text-terracotta" />
           <h3 className="text-sm font-semibold">臨床要點與鑑別（Clinical Pearl）</h3>
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-amber-950/90">
+        <p className="mt-2 text-sm leading-relaxed text-ink">
           {sign.clinicalPearl}
         </p>
       </div>

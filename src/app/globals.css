@@ -3,9 +3,27 @@
 @theme inline {
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Brand palette from kidnsleep-brand (Dr. Huang Cheng-Hsien & Pediatrics Column) */
+  --color-paper: #FDFAF5;
+  --color-paper-subtle: #F6F1E7;
+  --color-paper-border: #E7DFD3;
+  --color-ink: #3A3330;
+  --color-ink-muted: #6B625C;
+  --color-moss: #1C201B;
+  --color-pediatrics: #4E7F3C;
+  --color-pediatrics-hover: #3E682F;
+  --color-pediatrics-soft: #93C47D;
+  --color-pediatrics-tint: #EEF5EB;
+  --color-pediatrics-border: #C7DDBF;
+  --color-terracotta: #C07A45;
+  --color-terracotta-deep: #8C4E2A;
+  --color-terracotta-tint: #FAF3EB;
+  --color-crimson: #8E3B4A;
+  --color-crimson-hover: #762F3C;
 }
 
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #FDFAF5;
+  color: #3A3330;
 }
