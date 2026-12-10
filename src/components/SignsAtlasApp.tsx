@@ -1,10 +1,17 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, CATEGORY_MAP, INITIAL_SIGNS } from "@/data/signs";
 import { searchSigns } from "@/lib/search";
 import type { SignCategory } from "@/types/signs";
-import { SearchIcon, VideoIcon, XIcon } from "./Icons";
+import {
+  ArrowLeftIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  SearchIcon,
+  VideoIcon,
+  XIcon,
+} from "./Icons";
 import { SignDetailPanel } from "./SignDetailPanel";
 
 const QUICK_SEARCH_EXAMPLES = [
@@ -27,6 +34,9 @@ export function SignsAtlasApp() {
     "all"
   );
   const [selectedSignId, setSelectedSignId] = useState<string>("");
+  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  const listScrollYRef = useRef(0);
+  const pushedMobileHistoryRef = useRef(false);
 
   const matches = useMemo(
     () => searchSigns(signs, query, selectedCategory),
@@ -38,6 +48,120 @@ export function SignsAtlasApp() {
     if (inMatches) return inMatches;
     return matches[0]?.sign ?? null;
   }, [matches, selectedSignId]);
+
+  const currentMatchIndex = useMemo(() => {
+    if (!selectedSign) return -1;
+    return matches.findIndex((m) => m.sign.id === selectedSign.id);
+  }, [matches, selectedSign]);
+
+  const prevSign =
+    currentMatchIndex > 0 ? matches[currentMatchIndex - 1].sign : null;
+  const nextSign =
+    currentMatchIndex >= 0 && currentMatchIndex < matches.length - 1
+      ? matches[currentMatchIndex + 1].sign
+      : null;
+
+  const isMobileDetailVisible = mobileDetailOpen && Boolean(selectedSign);
+
+  const updateUrlSignParam = useCallback(
+    (signId: string | null, mode: "push" | "replace") => {
+      if (typeof window === "undefined") return;
+      const url = new URL(window.location.href);
+      if (signId) {
+        url.searchParams.set("sign", signId);
+      } else {
+        url.searchParams.delete("sign");
+      }
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      if (mode === "push") {
+        window.history.pushState({ sign: signId }, "", nextUrl);
+      } else {
+        window.history.replaceState({ sign: signId }, "", nextUrl);
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const signParam = new URLSearchParams(window.location.search).get("sign");
+      if (signParam && signs.some((s) => s.id === signParam)) {
+        setSelectedSignId(signParam);
+        setMobileDetailOpen(true);
+      } else {
+        pushedMobileHistoryRef.current = false;
+        setMobileDetailOpen(false);
+        requestAnimationFrame(() => {
+          window.scrollTo(0, listScrollYRef.current);
+        });
+      }
+    };
+
+    const initialSignParam = new URLSearchParams(window.location.search).get(
+      "sign"
+    );
+    if (initialSignParam && signs.some((s) => s.id === initialSignParam)) {
+      queueMicrotask(() => {
+        setSelectedSignId(initialSignParam);
+        setMobileDetailOpen(true);
+      });
+    }
+
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, [signs]);
+
+  const handleSelectSign = useCallback(
+    (signId: string, options?: { fromDetailNav?: boolean }) => {
+      const isMobile =
+        typeof window !== "undefined" && window.innerWidth < 1024;
+      const openingFromList = isMobile && !mobileDetailOpen;
+
+      if (openingFromList) {
+        listScrollYRef.current = window.scrollY;
+        pushedMobileHistoryRef.current = true;
+        updateUrlSignParam(signId, "push");
+      } else {
+        updateUrlSignParam(signId, "replace");
+      }
+
+      setSelectedSignId(signId);
+      setMobileDetailOpen(true);
+
+      if (isMobile && (openingFromList || options?.fromDetailNav)) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    },
+    [mobileDetailOpen, updateUrlSignParam]
+  );
+
+  const handleCloseMobileDetail = useCallback(() => {
+    if (pushedMobileHistoryRef.current) {
+      pushedMobileHistoryRef.current = false;
+      window.history.back();
+      return;
+    }
+    setMobileDetailOpen(false);
+    updateUrlSignParam(null, "replace");
+    requestAnimationFrame(() => {
+      window.scrollTo(0, listScrollYRef.current);
+    });
+  }, [updateUrlSignParam]);
+
+  const handleSelectConditionSearch = useCallback(
+    (condName: string) => {
+      setSelectedCategory("all");
+      setQuery(condName);
+      setMobileDetailOpen(false);
+      pushedMobileHistoryRef.current = false;
+      listScrollYRef.current = 0;
+      updateUrlSignParam(null, "replace");
+      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    },
+    [updateUrlSignParam]
+  );
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: signs.length };
@@ -54,8 +178,12 @@ export function SignsAtlasApp() {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-paper-border bg-paper/95 backdrop-blur-md">
+      {/* Top Navbar (hidden on mobile when viewing sign detail so the back bar takes top sticky spot) */}
+      <header
+        className={`sticky top-0 z-30 border-b border-paper-border bg-paper/95 backdrop-blur-md ${
+          isMobileDetailVisible ? "hidden lg:block" : "block"
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -76,9 +204,61 @@ export function SignsAtlasApp() {
         </div>
       </header>
 
+      {/* Mobile Detail Sticky Navigation Bar */}
+      {isMobileDetailVisible && selectedSign && (
+        <div className="sticky top-0 z-30 border-b border-paper-border bg-paper/95 backdrop-blur-md lg:hidden">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5">
+            <button
+              type="button"
+              onClick={handleCloseMobileDetail}
+              className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-medium text-ink transition hover:bg-paper-subtle active:bg-paper-border/60"
+            >
+              <ArrowLeftIcon className="h-4 w-4 text-pediatrics" />
+              <span>返回列表</span>
+            </button>
+
+            <div className="flex items-center gap-1">
+              {currentMatchIndex >= 0 && (
+                <span className="mr-1 text-xs tabular-nums text-ink-muted">
+                  {currentMatchIndex + 1} / {matches.length}
+                </span>
+              )}
+              <button
+                type="button"
+                disabled={!prevSign}
+                onClick={() =>
+                  prevSign &&
+                  handleSelectSign(prevSign.id, { fromDetailNav: true })
+                }
+                aria-label="上一個徵象"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-paper-border bg-white text-ink transition hover:bg-paper-subtle disabled:opacity-35"
+              >
+                <ChevronLeftIcon className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                disabled={!nextSign}
+                onClick={() =>
+                  nextSign &&
+                  handleSelectSign(nextSign.id, { fromDetailNav: true })
+                }
+                aria-label="下一個徵象"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-paper-border bg-white text-ink transition hover:bg-paper-subtle disabled:opacity-35"
+              >
+                <ChevronRightIcon className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Search & Category Filter Bar */}
-      <section className="border-b border-paper-border bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
+      <section
+        className={`border-b border-paper-border bg-white ${
+          isMobileDetailVisible ? "hidden lg:block" : "block"
+        }`}
+      >
+        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 sm:py-5">
           <div className="relative">
             <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted" />
             <input
@@ -86,7 +266,7 @@ export function SignsAtlasApp() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="輸入疾病、徵象名稱或中英文別名（例如：hypocalcemia、低血鈣、Chvostek、Gowers、Moro、腦性麻痺）"
-              className="w-full rounded-2xl border border-paper-border bg-paper/70 py-3.5 pl-12 pr-10 text-sm text-ink outline-none transition placeholder:text-ink-muted/75 focus:border-pediatrics focus:bg-white focus:ring-4 focus:ring-pediatrics/15"
+              className="w-full rounded-2xl border border-paper-border bg-paper/70 py-3 pl-12 pr-10 text-sm text-ink outline-none transition placeholder:text-ink-muted/75 focus:border-pediatrics focus:bg-white focus:ring-4 focus:ring-pediatrics/15 sm:py-3.5"
             />
             {query && (
               <button
@@ -101,14 +281,16 @@ export function SignsAtlasApp() {
           </div>
 
           {/* Quick Example Search Chips */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-ink-muted">快速試搜：</span>
+          <div className="no-scrollbar mt-2.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 text-xs sm:mt-3 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            <span className="shrink-0 whitespace-nowrap text-ink-muted">
+              快速試搜：
+            </span>
             {QUICK_SEARCH_EXAMPLES.map((term) => (
               <button
                 key={term}
                 type="button"
                 onClick={() => setQuery(term)}
-                className="rounded-lg bg-paper-subtle px-2.5 py-1 font-medium text-ink transition hover:bg-pediatrics-tint hover:text-pediatrics"
+                className="shrink-0 whitespace-nowrap rounded-lg bg-paper-subtle px-2.5 py-1 font-medium text-ink transition hover:bg-pediatrics-tint hover:text-pediatrics"
               >
                 {term}
               </button>
@@ -116,11 +298,11 @@ export function SignsAtlasApp() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="no-scrollbar mt-2.5 flex flex-nowrap gap-2 overflow-x-auto pb-0.5 sm:mt-4 sm:flex-wrap sm:overflow-visible sm:pb-0">
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium tabular-nums transition ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium tabular-nums transition ${
                 selectedCategory === "all"
                   ? "bg-moss text-paper shadow-xs"
                   : "bg-paper-subtle text-ink hover:bg-paper-border/70"
@@ -135,7 +317,7 @@ export function SignsAtlasApp() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium tabular-nums transition ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium tabular-nums transition ${
                     active
                       ? "bg-pediatrics text-white shadow-xs"
                       : "bg-paper-subtle text-ink hover:bg-paper-border/70"
@@ -150,7 +332,11 @@ export function SignsAtlasApp() {
       </section>
 
       {/* Main Split Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main
+        className={`mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 ${
+          isMobileDetailVisible ? "py-4 lg:py-6" : "py-5 sm:py-6"
+        }`}
+      >
         {matches.length === 0 ? (
           <div className="rounded-2xl border border-paper-border bg-white px-6 py-16 text-center">
             <p className="text-base font-semibold text-ink">
@@ -175,7 +361,11 @@ export function SignsAtlasApp() {
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left Column: Search Results List */}
-            <aside className="space-y-2.5 lg:col-span-5 xl:col-span-4">
+            <aside
+              className={`space-y-2.5 lg:col-span-5 xl:col-span-4 ${
+                isMobileDetailVisible ? "hidden lg:block" : "block"
+              }`}
+            >
               <div className="flex items-center justify-between px-1 text-xs tabular-nums text-ink-muted">
                 <span>顯示 {matches.length} 筆徵象</span>
                 <span>{query ? "依關聯度排序" : "依 A–Z 排序"}</span>
@@ -188,10 +378,10 @@ export function SignsAtlasApp() {
                     <button
                       key={sign.id}
                       type="button"
-                      onClick={() => setSelectedSignId(sign.id)}
+                      onClick={() => handleSelectSign(sign.id)}
                       className={`w-full rounded-2xl border p-4 text-left transition ${
                         isSelected
-                          ? "border-pediatrics bg-white shadow-sm ring-2 ring-pediatrics/15"
+                          ? "border-paper-border bg-white hover:border-pediatrics-border hover:shadow-xs lg:border-pediatrics lg:shadow-sm lg:ring-2 lg:ring-pediatrics/15"
                           : "border-paper-border bg-white hover:border-pediatrics-border hover:shadow-xs"
                       }`}
                     >
@@ -204,16 +394,19 @@ export function SignsAtlasApp() {
                             {sign.zhName}
                           </p>
                         </div>
-                        <span
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums ${
-                            sign.videos.length > 0
-                              ? "bg-pediatrics-tint text-pediatrics"
-                              : "bg-paper-subtle text-ink-muted"
-                          }`}
-                        >
-                          <VideoIcon className="h-3 w-3" />
-                          {sign.videos.length}
-                        </span>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums ${
+                              sign.videos.length > 0
+                                ? "bg-pediatrics-tint text-pediatrics"
+                                : "bg-paper-subtle text-ink-muted"
+                            }`}
+                          >
+                            <VideoIcon className="h-3 w-3" />
+                            {sign.videos.length}
+                          </span>
+                          <ChevronRightIcon className="h-4 w-4 text-ink-muted/60 lg:hidden" />
+                        </div>
                       </div>
 
                       {/* Conditions preview */}
@@ -255,15 +448,16 @@ export function SignsAtlasApp() {
             </aside>
 
             {/* Right Column: Detail & Embedded Player */}
-            <section className="lg:col-span-7 xl:col-span-8">
+            <section
+              className={`lg:col-span-7 xl:col-span-8 ${
+                isMobileDetailVisible ? "block" : "hidden lg:block"
+              }`}
+            >
               {selectedSign && (
                 <SignDetailPanel
                   key={selectedSign.id}
                   sign={selectedSign}
-                  onSelectConditionSearch={(condName) => {
-                    setSelectedCategory("all");
-                    setQuery(condName);
-                  }}
+                  onSelectConditionSearch={handleSelectConditionSearch}
                 />
               )}
             </section>

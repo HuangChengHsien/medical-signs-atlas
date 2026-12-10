@@ -49,12 +49,12 @@ export function SignDetailPanel({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 lg:space-y-5">
       {/* Header Card */}
-      <div className="rounded-2xl border border-paper-border bg-white p-6 shadow-xs">
+      <div className="rounded-2xl border border-paper-border bg-white p-4 shadow-xs lg:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 lg:gap-2">
               {sign.categories.map((catId) => {
                 const cat = CATEGORY_MAP[catId];
                 if (!cat) return null;
@@ -73,22 +73,22 @@ export function SignDetailPanel({
                 </span>
               )}
             </div>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-ink">
+            <h2 className="mt-2 text-xl font-bold tracking-tight text-ink lg:mt-2.5 lg:text-2xl">
               {sign.name}
             </h2>
-            <p className="mt-0.5 text-base font-medium text-ink-muted">
+            <p className="mt-0.5 text-sm font-medium text-ink-muted lg:text-base">
               {sign.zhName}
             </p>
             {sign.aliases.length > 0 && (
-              <p className="mt-1.5 text-xs text-ink-muted">
+              <p className="mt-1 text-xs text-ink-muted lg:mt-1.5">
                 別名：{sign.aliases.join(" / ")}
               </p>
             )}
           </div>
         </div>
 
-        {/* Associated Conditions (Clickable for bidirectional search) */}
-        <div className="mt-4 border-t border-paper-border/70 pt-4">
+        {/* Associated Conditions (Desktop: inside header card) */}
+        <div className="mt-4 hidden border-t border-paper-border/70 pt-4 lg:block">
           <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
             關聯疾病與臨床狀態（點擊可反查相關徵象）
           </div>
@@ -112,8 +112,8 @@ export function SignDetailPanel({
       </div>
 
       {/* Video Player Section */}
-      <div className="rounded-2xl border border-paper-border bg-white p-6 shadow-xs">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl border border-paper-border bg-white p-4 shadow-xs lg:p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 lg:mb-4">
           <div className="flex items-center gap-2">
             <VideoIcon className="h-4 w-4 text-pediatrics" />
             <h3 className="text-base font-semibold text-ink">
@@ -275,6 +275,29 @@ export function SignDetailPanel({
             </div>
           </div>
         )}
+      </div>
+
+      {/* Associated Conditions (Mobile: below video player so video appears immediately) */}
+      <div className="rounded-2xl border border-paper-border bg-white p-4 shadow-xs lg:hidden">
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          關聯疾病與臨床狀態（點擊可反查相關徵象）
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {sign.conditions.map((cond) => (
+            <button
+              key={cond.name}
+              type="button"
+              onClick={() => onSelectConditionSearch(cond.name)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-paper-border bg-paper px-3 py-1.5 text-xs font-medium text-ink transition hover:border-pediatrics-border hover:bg-pediatrics-tint hover:text-pediatrics"
+              title={`搜尋所有與 ${cond.name} 相關的徵象`}
+            >
+              <span>{cond.name}</span>
+              {cond.zhName && (
+                <span className="text-ink-muted">({cond.zhName})</span>
+              )}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Clinical Details */}
