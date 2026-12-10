@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { CATEGORIES, CATEGORY_MAP, INITIAL_SIGNS } from "@/data/signs";
 import { searchSigns } from "@/lib/search";
 import type { SignCategory } from "@/types/signs";
+import { AgeExamGuide } from "./AgeExamGuide";
+import { DevelopmentalTimeline } from "./DevelopmentalTimeline";
 import {
   ArrowLeftIcon,
   ChevronLeftIcon,
@@ -12,7 +14,10 @@ import {
   VideoIcon,
   XIcon,
 } from "./Icons";
+import { QuizMode } from "./QuizMode";
 import { SignDetailPanel } from "./SignDetailPanel";
+
+type AppMode = "atlas" | "age-guide" | "timeline" | "quiz";
 
 const QUICK_SEARCH_EXAMPLES = [
   "hypocalcemia",
@@ -29,6 +34,7 @@ const QUICK_SEARCH_EXAMPLES = [
 
 export function SignsAtlasApp() {
   const signs = INITIAL_SIGNS;
+  const [activeMode, setActiveMode] = useState<AppMode>("atlas");
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<SignCategory | "all">(
     "all"
@@ -61,7 +67,8 @@ export function SignsAtlasApp() {
       ? matches[currentMatchIndex + 1].sign
       : null;
 
-  const isMobileDetailVisible = mobileDetailOpen && Boolean(selectedSign);
+  const isMobileDetailVisible =
+    activeMode === "atlas" && mobileDetailOpen && Boolean(selectedSign);
 
   const updateUrlSignParam = useCallback(
     (signId: string | null, mode: "push" | "replace") => {
@@ -163,6 +170,19 @@ export function SignsAtlasApp() {
     [updateUrlSignParam]
   );
 
+  const handleOpenSignInAtlas = useCallback(
+    (signId: string) => {
+      const visibleInCurrentMatches = matches.some((m) => m.sign.id === signId);
+      if (!visibleInCurrentMatches) {
+        setQuery("");
+        setSelectedCategory("all");
+      }
+      setActiveMode("atlas");
+      handleSelectSign(signId, { fromDetailNav: true });
+    },
+    [matches, handleSelectSign]
+  );
+
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: signs.length };
     for (const cat of CATEGORIES) {
@@ -201,6 +221,42 @@ export function SignsAtlasApp() {
               </p>
             </div>
           </div>
+
+          {/* Mode Switcher */}
+          <nav
+            aria-label="功能模式切換"
+            className="no-scrollbar flex w-full items-center gap-1 overflow-x-auto rounded-xl border border-paper-border bg-paper-subtle p-1 sm:w-auto"
+          >
+            {(
+              [
+                { id: "atlas", label: "徵象圖譜" },
+                { id: "age-guide", label: "年齡分期檢查" },
+                { id: "timeline", label: "反射時間軸" },
+                { id: "quiz", label: "盲測挑戰" },
+              ] as const
+            ).map((tab) => {
+              const active = activeMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveMode(tab.id);
+                    if (tab.id !== "atlas") {
+                      setMobileDetailOpen(false);
+                    }
+                  }}
+                  className={`flex-1 shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition sm:flex-none sm:px-3 ${
+                    active
+                      ? "bg-white text-pediatrics shadow-xs"
+                      : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
@@ -252,7 +308,8 @@ export function SignsAtlasApp() {
         </div>
       )}
 
-      {/* Search & Category Filter Bar */}
+      {/* Search & Category Filter Bar (Atlas mode only) */}
+      {activeMode === "atlas" && (
       <section
         className={`border-b border-paper-border bg-white ${
           isMobileDetailVisible ? "hidden lg:block" : "block"
@@ -330,14 +387,31 @@ export function SignsAtlasApp() {
           </div>
         </div>
       </section>
+      )}
 
-      {/* Main Split Content */}
+      {/* Main Content */}
       <main
         className={`mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 ${
           isMobileDetailVisible ? "py-4 lg:py-6" : "py-5 sm:py-6"
         }`}
       >
-        {matches.length === 0 ? (
+        {activeMode === "age-guide" ? (
+          <AgeExamGuide
+            signs={signs}
+            onOpenSign={handleOpenSignInAtlas}
+            onOpenTimeline={() => {
+              setActiveMode("timeline");
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }}
+          />
+        ) : activeMode === "timeline" ? (
+          <DevelopmentalTimeline
+            signs={signs}
+            onOpenSign={handleOpenSignInAtlas}
+          />
+        ) : activeMode === "quiz" ? (
+          <QuizMode signs={signs} onOpenSign={handleOpenSignInAtlas} />
+        ) : matches.length === 0 ? (
           <div className="rounded-2xl border border-paper-border bg-white px-6 py-16 text-center">
             <p className="text-base font-semibold text-ink">
               找不到符合「{query}」的徵象
@@ -457,7 +531,9 @@ export function SignsAtlasApp() {
                 <SignDetailPanel
                   key={selectedSign.id}
                   sign={selectedSign}
+                  allSigns={signs}
                   onSelectConditionSearch={handleSelectConditionSearch}
+                  onSelectSign={handleOpenSignInAtlas}
                 />
               )}
             </section>

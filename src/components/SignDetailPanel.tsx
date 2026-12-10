@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { getLookAlikeRelations } from "@/data/lookAlikePairs";
 import { CATEGORY_MAP } from "@/data/signs";
 import {
   buildEmbedUrl,
@@ -11,6 +12,7 @@ import {
 } from "@/lib/youtube";
 import type { SignEntry, VideoClip } from "@/types/signs";
 import {
+  ChevronRightIcon,
   ClockIcon,
   ExternalLinkIcon,
   PlayIcon,
@@ -21,12 +23,16 @@ import {
 
 interface SignDetailPanelProps {
   sign: SignEntry;
+  allSigns: SignEntry[];
   onSelectConditionSearch: (conditionName: string) => void;
+  onSelectSign: (signId: string) => void;
 }
 
 export function SignDetailPanel({
   sign,
+  allSigns,
   onSelectConditionSearch,
+  onSelectSign,
 }: SignDetailPanelProps) {
   const [selectedVideoId, setSelectedVideoId] = useState<string | null>(
     sign.videos[0]?.id ?? null
@@ -36,6 +42,16 @@ export function SignDetailPanel({
 
   const activeVideo =
     sign.videos.find((v) => v.id === selectedVideoId) ?? sign.videos[0] ?? null;
+
+  const lookAlikes = getLookAlikeRelations(sign.id)
+    .map((rel) => {
+      const target = allSigns.find((s) => s.id === rel.targetSignId);
+      return target ? { target, comparisonNote: rel.comparisonNote } : null;
+    })
+    .filter(
+      (item): item is { target: SignEntry; comparisonNote: string } =>
+        item !== null
+    );
 
   const handleSelectVideo = (clip: VideoClip) => {
     setSelectedVideoId(clip.id);
@@ -331,6 +347,45 @@ export function SignDetailPanel({
           {sign.clinicalPearl}
         </p>
       </div>
+
+      {/* Look-alike / Differential Comparisons */}
+      {lookAlikes.length > 0 && (
+        <div className="rounded-2xl border border-paper-border bg-white p-4 shadow-xs lg:p-5">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              易混淆與臨床對照徵象（點擊切換比較）
+            </h3>
+            <span className="rounded-full bg-paper-subtle px-2 py-0.5 text-[11px] tabular-nums text-ink-muted">
+              {lookAlikes.length} 筆對照
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {lookAlikes.map(({ target, comparisonNote }) => (
+              <button
+                key={target.id}
+                type="button"
+                onClick={() => onSelectSign(target.id)}
+                className="group rounded-xl border border-paper-border bg-paper/60 p-3.5 text-left transition hover:border-pediatrics-border hover:bg-white hover:shadow-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-semibold text-ink group-hover:text-pediatrics">
+                      {target.name}
+                    </div>
+                    <div className="truncate text-xs text-ink-muted">
+                      {target.zhName}
+                    </div>
+                  </div>
+                  <ChevronRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted/60 transition group-hover:translate-x-0.5 group-hover:text-pediatrics" />
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                  {comparisonNote}
+                </p>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
