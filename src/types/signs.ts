@@ -6,7 +6,8 @@ export type SignCategory =
   | "movement-disorders"
   | "ophthalmology-brainstem"
   | "neurocutaneous-cranial"
-  | "neuroimaging";
+  | "neuroimaging"
+  | "sleep-paroxysmal";
 
 export interface CategoryMeta {
   id: SignCategory;

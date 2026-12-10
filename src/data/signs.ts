@@ -1,6 +1,7 @@
 import type { CategoryMeta, SignEntry } from "@/types/signs";
 import { NEURO_EXAM_SIGNS } from "./neuroExamSigns";
 import { PEDIATRIC_NEUROLOGY_SIGNS } from "./pediatricNeurologySigns";
+import { SLEEP_PAROXYSMAL_SIGNS } from "./sleepParoxysmalSigns";
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -50,6 +51,12 @@ export const CATEGORIES: CategoryMeta[] = [
     labelZh: "神經影像學徵象",
     labelEn: "Neuroimaging Signs",
     description: "腦部 MRI 與頭顱 X 光之經典神經影像診斷徵象",
+  },
+  {
+    id: "sleep-paroxysmal",
+    labelZh: "睡眠與陣發性事件",
+    labelEn: "Sleep & Paroxysmal Events",
+    description: "夜驚、夜間額葉癲癇、屏氣發作、Sandifer、抽動、刻板動作與新生兒震顫鑑別",
   },
 ];
 
@@ -1214,4 +1221,5 @@ export const INITIAL_SIGNS: SignEntry[] = [
   },
   ...PEDIATRIC_NEUROLOGY_SIGNS,
   ...NEURO_EXAM_SIGNS,
+  ...SLEEP_PAROXYSMAL_SIGNS,
 ];

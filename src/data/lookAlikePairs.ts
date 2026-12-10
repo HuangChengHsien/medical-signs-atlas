@@ -161,6 +161,48 @@ const CURATED_PAIRS: LookAlikePair[] = [
     noteForA: "下頷反射亢進或陣攣支持雙側皮質延髓徑（假性延髓 UMN）病灶，而非延髓 LMN 病灶。",
     noteForB: "整合比較延髓（LMN：舌萎縮、肌束顫動）與假性延髓（UMN：情緒失禁、下頷反射亢進）。",
   },
+  {
+    a: "night-terrors",
+    b: "nocturnal-frontal-lobe-epilepsy",
+    noteForA: "關鍵鑑別：SHE/NFLE 常同一晚反覆成串、每次動作高度刻板且短於 2 分鐘，可在任何睡眠時段發作。",
+    noteForB: "關鍵鑑別：夜驚多發生於入睡前半夜深睡期、每晚通常僅 1 次、動作不刻板且持續數分鐘以上。",
+  },
+  {
+    a: "motor-vocal-tics",
+    b: "motor-stereotypies",
+    noteForA: "刻板動作發病更早（<3 歲）、雙側對稱節律固定、無前驅衝動，且被呼喚分心時會立刻停止。",
+    noteForB: "抽動症多於 4–8 歲起病、具局部前驅衝動與可短暫自我壓抑，且部位與形態會隨時間變化。",
+  },
+  {
+    a: "neonatal-jitteriness",
+    b: "neonatal-seizures",
+    noteForA: "新生兒抽搐無法以被動屈曲停止、具快慢相陣攣或細微眼動／呼吸暫停，屬急症需 cEEG 與急救評估。",
+    noteForB: "新生兒震顫為等速高頻顫抖、刺激誘發、無眼動異常，且輕柔被動屈曲固定肢體即可立刻抑制。",
+  },
+  {
+    a: "sandifer-syndrome",
+    b: "infantile-spasms",
+    noteForA: "嬰兒點頭痙攣呈成串反覆發作、常於剛醒時出現並伴隨高度失律腦波（hypsarrhythmia），須及早治療。",
+    noteForB: "Sandifer 症候群與進食／胃食道逆流高度相關、睡眠中幾乎不發作且發作期腦波正常。",
+  },
+  {
+    a: "shuddering-attacks",
+    b: "infantile-spasms",
+    noteForA: "嬰兒點頭痙攣常呈成串點頭／屈曲或伸直痙攣且伴發展退步，屬神經科急症。",
+    noteForB: "良性顫抖發作短暫（1–3 秒）如打冷顫、意識完全清醒且無發作後嗜睡，video-EEG 正常。",
+  },
+  {
+    a: "shuddering-attacks",
+    b: "motor-stereotypies",
+    noteForA: "刻板動作持續較久（數秒至數分鐘）且常見拍手／搖晃，被叫名字可立即中斷。",
+    noteForB: "顫抖發作極短暫（1–3 秒）呈高頻寒顫樣抖動，發作完立刻恢復原本活動。",
+  },
+  {
+    a: "breath-holding-spells",
+    b: "neonatal-seizures",
+    noteForA: "屏氣發作好發 6 個月至 6 歲且必定有哭鬧或驚嚇等前置誘因，不會在睡夢中自發出現。",
+    noteForB: "癲癇性抽搐不需前置哭鬧誘因、可在睡眠中發作，且伴隨異常腦波放電。",
+  },
 ];
 
 const LOOK_ALIKE_MAP: Record<string, LookAlikeRelation[]> = {};

@@ -316,8 +316,8 @@ export const AGE_EXAM_DOMAINS: AgeExamDomain[] = [
         {
           label: "震顫與抽搐鑑別",
           detail:
-            "Jitteriness（震顫）由刺激誘發、無眼動異常且被動屈曲可抑制，須與新生兒抽搐及嬰兒點頭痙攣區分。",
-          signIds: ["infantile-spasms"],
+            "Jitteriness（震顫）由刺激誘發、無眼動異常且被動屈曲可抑制，須與新生兒抽搐（Neonatal seizures）區分。",
+          signIds: ["neonatal-jitteriness", "neonatal-seizures"],
         },
         {
           label: "新生兒感覺評估",

@@ -11,6 +11,7 @@ const DATA_FILES = [
   "src/data/signs.ts",
   "src/data/pediatricNeurologySigns.ts",
   "src/data/neuroExamSigns.ts",
+  "src/data/sleepParoxysmalSigns.ts",
 ];
 
 const CONCURRENCY = 6;
