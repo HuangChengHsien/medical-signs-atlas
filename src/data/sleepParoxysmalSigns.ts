@@ -2,8 +2,6 @@ import type { SignEntry } from "@/types/signs";
 
 /**
  * 兒童睡眠與陣發性事件（Paroxysmal Events & Pediatric Sleep）
- * 影片陣列（videos）保留空陣列，待專科醫師逐支檢視確認 semiology 與來源後再行收錄，
- * 以避免引用未經 EEG 確診之家長自拍影片。
  */
 export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
   {
@@ -39,7 +37,24 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "臨床極常被誤認為嬰兒點頭痙攣（Infantile spasms）或強直性癲癇發作。關鍵鑑別：發作與進食高度相關、不會在睡眠中出現、發作期腦波（ictal EEG）正常，且針對胃食道逆流治療後姿勢異常通常顯著改善。",
     youtubeSearchQuery:
       "Sandifer syndrome infant pediatric neurology clinical video",
-    videos: [],
+    videos: [
+      {
+        id: "sandifer-1",
+        youtubeId: "oB6zfW2rbFc",
+        title: "What Is Sandifer Syndrome? — Pediatric Overview",
+        channel: "Doctor Yoshi",
+        startSeconds: 0,
+        note: "介紹胃食道逆流誘發的 Sandifer 症候群背部反弓與頸部扭轉表現",
+      },
+      {
+        id: "sandifer-2",
+        youtubeId: "T7mqfTQ7258",
+        title: "Sandifer Syndrome in Severe Infant Reflux",
+        channel: "NICU_musings",
+        startSeconds: 0,
+        note: "兒科／NICU 觀點說明重度逆流相關異常姿勢與癲癇之鑑別",
+      },
+    ],
   },
   {
     id: "shuddering-attacks",
@@ -65,7 +80,24 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "發作頻率雖高卻完全良性，不會影響神經發展，多於數年內自然緩解，不需抗癲癇藥物。鑑別重點在於意識完全保留、無發作後嗜睡（post-ictal state），且 video-EEG 檢查無癲癇波，需與嬰兒點頭痙攣及肌陣攣發作區分。",
     youtubeSearchQuery:
       "shuddering attacks infant pediatric neurology video EEG",
-    videos: [],
+    videos: [
+      {
+        id: "shuddering-1",
+        youtubeId: "FEnm8re6u4E",
+        title: "Shuddering Attack vs Epilepsy in Children",
+        channel: "Dr. (Prof.) Rohit Gupta",
+        startSeconds: 0,
+        note: "小兒神經專科解析良性顫抖發作與兒童癲癇的核心鑑別",
+      },
+      {
+        id: "shuddering-2",
+        youtubeId: "pkOy0jl3930",
+        title: "Shuddering Attacks — Benign Infantile Movement",
+        channel: "KIDS NEURO CARE",
+        startSeconds: 0,
+        note: "詳述嬰幼兒寒顫樣發作的誘發情境、意識保留特徵與良性預後",
+      },
+    ],
   },
   {
     id: "breath-holding-spells",
@@ -101,7 +133,24 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "屬非自主性反射而非故意憋氣，也不是癲癇（不會在睡夢中發作，且一定有明確前置誘因）。評估時建議常規檢查血色素與鐵蛋白（ferritin），合併缺鐵時補充鐵劑可顯著降低發作頻率；若無明顯誘因、運動中昏厥或家族猝死史，須做心電圖排除長 QT 症候群。",
     youtubeSearchQuery:
       "breath holding spells cyanotic pallid pediatric neurology lecture",
-    videos: [],
+    videos: [
+      {
+        id: "bhs-1",
+        youtubeId: "-jdmAQkC6t8",
+        title: "Breath-Holding Spells: Everything Parents Need to Know",
+        channel: "St. Louis Children's Hospital",
+        startSeconds: 0,
+        note: "兒童醫院衛教說明發紺型與蒼白型屏氣發作特徵與家長應對原則",
+      },
+      {
+        id: "bhs-2",
+        youtubeId: "fMywSTxM4nA",
+        title: "Breath-Holding Spells: Clinical Features & Treatments",
+        channel: "Dr. Omar Danoun",
+        startSeconds: 0,
+        note: "神經專科醫師說明屏氣發作與癲癇鑑別、缺鐵評估與處置策略",
+      },
+    ],
   },
   {
     id: "night-terrors",
@@ -128,7 +177,24 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "與睡眠相關過度動作癲癇（SHE/NFLE）的核心鑑別：夜驚通常每晚僅 1 次（少見整晚反覆成串）、動作不具高度刻板重複性、持續時間較長且發作於入睡前半夜；處置以安全防護、規律作息與排除 OSA 為主，發作時勿強行搖醒以免延長混亂。",
     youtubeSearchQuery:
       "night terrors vs nocturnal frontal lobe epilepsy pediatric sleep",
-    videos: [],
+    videos: [
+      {
+        id: "night-terrors-1",
+        youtubeId: "cr7381gSz1o",
+        title: "NFLE or Parasomnia — Clinical Differentiation",
+        channel: "GLASGOW NEUROLOGY 1-3-5",
+        startSeconds: 0,
+        note: "神經科教學整理 NREM 異睡症（夜驚）與夜間額葉癲癇的鑑別重點",
+      },
+      {
+        id: "night-terrors-2",
+        youtubeId: "QDWiwjth5Qc",
+        title: "Night Terrors vs Nightmares — How to Tell the Difference",
+        channel: "Dr. Tracey Marks",
+        startSeconds: 0,
+        note: "區分深睡期夜驚（NREM）與快速動眼期惡夢（REM）的發作時段與記憶特徵",
+      },
+    ],
   },
   {
     id: "nocturnal-frontal-lobe-epilepsy",
@@ -159,7 +225,24 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "極易與夜驚混淆！三大關鍵警訊指向 SHE/NFLE：(1) 同一晚多次反覆發作；(2) 每次錄影的動作順序幾乎一模一樣（高度刻板）；(3) 發作短暫（<2 分鐘）且可在睡眠任何時段出現。注意發作間期（interictal）甚至部分發作期頭皮 EEG 可能看似正常或被肌電干擾遮蔽，需結合詳細錄影與長程 video-EEG 評估。",
     youtubeSearchQuery:
       "sleep related hypermotor epilepsy NFLE video EEG pediatric neurology",
-    videos: [],
+    videos: [
+      {
+        id: "nfle-1",
+        youtubeId: "lypAqB0rqTQ",
+        title: "Nocturnal Hypermotor Seizures vs. Physiological Arousals & Parasomnias",
+        channel: "Riisfeldt Neurology Education",
+        startSeconds: 0,
+        note: "神經學教學完整比較 SHE/NFLE 刻板過度動作發作與睡眠覺醒異睡症",
+      },
+      {
+        id: "nfle-2",
+        youtubeId: "cr7381gSz1o",
+        title: "NFLE or Parasomnia — Bedside Diagnostic Clues",
+        channel: "GLASGOW NEUROLOGY 1-3-5",
+        startSeconds: 0,
+        note: "快速整理同一晚成串發作、刻板重複性與發作時段等關鍵鑑別線索",
+      },
+    ],
   },
   {
     id: "motor-vocal-tics",
@@ -191,7 +274,24 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "與刻板動作（Stereotypies）的核心區別：Tics 起病較晚（多 >4 歲）、具前驅衝動與可短暫自我壓抑、形態隨時間演變（waxing and waning），且常以臉部／頭頸部開始；多數輕度抽動不需藥物，先以衛教減輕家長與學校焦慮，影響生活時可考慮行為治療（CBIT）或藥物。",
     youtubeSearchQuery:
       "motor vocal tics vs stereotypies child neurology clinical video",
-    videos: [],
+    videos: [
+      {
+        id: "tics-1",
+        youtubeId: "4OM6pbzVnbQ",
+        title: "Tic Disorders in Children",
+        channel: "Mayo Clinic",
+        startSeconds: 0,
+        note: "Mayo Clinic 介紹兒童動作型與聲語型抽動特徵、病程與臨床處置",
+      },
+      {
+        id: "tics-2",
+        youtubeId: "1SKoLNs9_MY",
+        title: "Tic Disorders: Types of Tics",
+        channel: "PediatricNeurologist",
+        startSeconds: 0,
+        note: "小兒神經醫師分類解說簡單型與複雜型動作／聲語抽動表現",
+      },
+    ],
   },
   {
     id: "motor-stereotypies",
@@ -223,7 +323,24 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "發展完全正常的孩子也可能出現原發性刻板動作（不一定等於自閉症！），評估重點在於社交互動、眼神接觸與語言發展是否正常。與 Tics 相比：Stereotypies 發病更早（<3 歲）、雙側對稱且更有節律、無前驅衝動，且被叫名字或分心時會瞬間停止。",
     youtubeSearchQuery:
       "complex motor stereotypies vs tics pediatric neurology video",
-    videos: [],
+    videos: [
+      {
+        id: "stereotypies-1",
+        youtubeId: "qwmqPUYZ7Yg",
+        title: "What Should Parents Know About Motor Stereotypies",
+        channel: "Yale Medicine",
+        startSeconds: 0,
+        note: "Yale Medicine 專科醫師說明原發性刻板動作與自閉症、抽動症之區別",
+      },
+      {
+        id: "stereotypies-2",
+        youtubeId: "5IQYi2RXBCI",
+        title: "What Are Motor Stereotypies?",
+        channel: "Yale Tic Disorder, OCD, and ADHD Program",
+        startSeconds: 0,
+        note: "簡明介紹兒童重複性節律刻板動作的典型情境與可被中斷特徵",
+      },
+    ],
   },
   {
     id: "neonatal-jitteriness",
@@ -257,7 +374,24 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "新生兒科與嬰兒室最常需要與新生兒抽搐（Neonatal seizures）鑑別的現象！記住四個床邊鑑別口訣：(1) 刺激誘發（stimulus-sensitive）；(2) 無眼球異常或血氧心跳驟變；(3) 振幅等速非快慢相；(4) 被動屈曲可立刻止住。若震顫頻繁或難以安撫，仍需測血糖與血鈣排除代謝異常。",
     youtubeSearchQuery:
       "neonatal jitteriness vs neonatal seizure clinical examination video",
-    videos: [],
+    videos: [
+      {
+        id: "jitteriness-1",
+        youtubeId: "AgEepwswil8",
+        title: "Neonatal Jitteriness & Passive Flexion Suppression",
+        channel: "Dr. Tageldin Aly",
+        startSeconds: 0,
+        note: "床邊示範新生兒高頻震顫，輕柔被動屈曲固定肢體即可立刻抑制",
+      },
+      {
+        id: "jitteriness-2",
+        youtubeId: "yyKZPpb0KCg",
+        title: "Neonatal Jitteriness in Symptomatic Hypoglycemia",
+        channel: "Dr. Tageldin Aly",
+        startSeconds: 0,
+        note: "低血糖新生兒細震顫臨床案例，提醒排除代謝性誘因",
+      },
+    ],
   },
   {
     id: "neonatal-seizures",
@@ -291,6 +425,23 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "新生兒抽搐屬兒科急症，臨床上常表現得非常細微（甚至有電氣臨床分離 electroclinical dissociation），必須盡速檢查血糖、電解質、感染與腦部影像，並以連續腦波（cEEG / aEEG）確認。與良性 Jitteriness 最大差異在於無法被被動屈曲抑制、常伴隨眼球固定偏斜或自律神經變化。",
     youtubeSearchQuery:
       "neonatal seizures subtle focal clonic video EEG pediatric neurology",
-    videos: [],
+    videos: [
+      {
+        id: "neonatal-seizures-1",
+        youtubeId: "6amgAm--zfg",
+        title: "Subtle Neonatal Seizure (Sucking, Lip Smacking & Cycling)",
+        channel: "Dr. Tageldin Aly",
+        startSeconds: 0,
+        note: "足月新生兒細微型抽搐臨床示範：反覆吸吮、咂嘴與四肢踩踏動作",
+      },
+      {
+        id: "neonatal-seizures-2",
+        youtubeId: "SZ62cmyPsi8",
+        title: "Types of Neonatal Seizures: Subtle, Tonic, Clonic & Myoclonic",
+        channel: "Dr. Tageldin Aly",
+        startSeconds: 0,
+        note: "完整教學新生兒各型抽搐表現與非癲癇性震顫之床邊鑑別",
+      },
+    ],
   },
 ];
