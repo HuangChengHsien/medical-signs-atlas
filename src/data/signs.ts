@@ -597,6 +597,20 @@ export const INITIAL_SIGNS: SignEntry[] = [
     clinicalPearl:
       "好發於 3–12 個月嬰兒，常被誤認為「腸絞痛」或「受驚嚇」。屬於神經科急症，需盡速安排腦波（hypsarrhythmia）與治療以降低對認知與發展的長期影響。",
     youtubeSearchQuery: "infantile spasms West syndrome clinical video",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Epileptic Spasms 官方影片庫",
+        url: "https://www.epilepsydiagnosis.org/seizure/epileptic-spasms-overview",
+        note: "ILAE 官方點頭痙攣 semiology 與 Video-EEG（免費登入觀看）",
+      },
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — West Syndrome 症候群總覽",
+        url: "https://www.epilepsydiagnosis.org/syndrome/west-syndrome-overview",
+        note: "West Syndrome / IESS 官方診斷標準與腦波特徵",
+      },
+    ],
     videos: [
       {
         id: "infantile-spasms-1",

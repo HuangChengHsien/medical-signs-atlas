@@ -37,6 +37,14 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "臨床極常被誤認為嬰兒點頭痙攣（Infantile spasms）或強直性癲癇發作。關鍵鑑別：發作與進食高度相關、不會在睡眠中出現、發作期腦波（ictal EEG）正常，且針對胃食道逆流治療後姿勢異常通常顯著改善。",
     youtubeSearchQuery:
       "Sandifer syndrome infant pediatric neurology clinical video",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Epilepsy Imitators (Sandifer)",
+        url: "https://www.epilepsydiagnosis.org/epilepsy-imitators",
+        note: "官方非癲癇陣發事件影音庫（免費註冊登入後可看病患影片）",
+      },
+    ],
     videos: [
       {
         id: "sandifer-1",
@@ -80,6 +88,14 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "發作頻率雖高卻完全良性，不會影響神經發展，多於數年內自然緩解，不需抗癲癇藥物。鑑別重點在於意識完全保留、無發作後嗜睡（post-ictal state），且 video-EEG 檢查無癲癇波，需與嬰兒點頭痙攣及肌陣攣發作區分。",
     youtubeSearchQuery:
       "shuddering attacks infant pediatric neurology video EEG",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Epilepsy Imitators (Shuddering)",
+        url: "https://www.epilepsydiagnosis.org/epilepsy-imitators",
+        note: "收錄於 Miscellaneous Events 專區（免費登入可觀看官方影片）",
+      },
+    ],
     videos: [
       {
         id: "shuddering-1",
@@ -133,6 +149,14 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "屬非自主性反射而非故意憋氣，也不是癲癇（不會在睡夢中發作，且一定有明確前置誘因）。評估時建議常規檢查血色素與鐵蛋白（ferritin），合併缺鐵時補充鐵劑可顯著降低發作頻率；若無明顯誘因、運動中昏厥或家族猝死史，須做心電圖排除長 QT 症候群。",
     youtubeSearchQuery:
       "breath holding spells cyanotic pallid pediatric neurology lecture",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Syncope & Breath-Holding Attacks",
+        url: "https://www.epilepsydiagnosis.org/epilepsy-imitators",
+        note: "收錄於 Epilepsy Imitators（Syncope & Anoxic Seizures）",
+      },
+    ],
     videos: [
       {
         id: "bhs-1",
@@ -177,6 +201,20 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "與睡眠相關過度動作癲癇（SHE/NFLE）的核心鑑別：夜驚通常每晚僅 1 次（少見整晚反覆成串）、動作不具高度刻板重複性、持續時間較長且發作於入睡前半夜；處置以安全防護、規律作息與排除 OSA 為主，發作時勿強行搖醒以免延長混亂。",
     youtubeSearchQuery:
       "night terrors vs nocturnal frontal lobe epilepsy pediatric sleep",
+    officialReferences: [
+      {
+        source: "AASM",
+        label: "AASM SleepEducation — Sleep Terrors 臨床衛教與診斷",
+        url: "https://sleepeducation.org/sleep-disorders/sleep-terrors/",
+        note: "美國睡眠醫學會（AASM）官方衛教與臨床參考頁面",
+      },
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Sleep-Related Imitators (Parasomnias)",
+        url: "https://www.epilepsydiagnosis.org/epilepsy-imitators",
+        note: "官方異睡症與夜間癲癇鑑別參考（免費登入看影片）",
+      },
+    ],
     videos: [
       {
         id: "night-terrors-1",
@@ -225,6 +263,20 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "極易與夜驚混淆！三大關鍵警訊指向 SHE/NFLE：(1) 同一晚多次反覆發作；(2) 每次錄影的動作順序幾乎一模一樣（高度刻板）；(3) 發作短暫（<2 分鐘）且可在睡眠任何時段出現。注意發作間期（interictal）甚至部分發作期頭皮 EEG 可能看似正常或被肌電干擾遮蔽，需結合詳細錄影與長程 video-EEG 評估。",
     youtubeSearchQuery:
       "sleep related hypermotor epilepsy NFLE video EEG pediatric neurology",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — ADNFLE / SHE 症候群總覽與影片",
+        url: "https://www.epilepsydiagnosis.org/syndrome/adnfle-overview",
+        note: "ILAE 官方夜間額葉／過度動作癲癇症候群與 Video-EEG 頁面",
+      },
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Frontal Lobe Seizures",
+        url: "https://www.epilepsydiagnosis.org/seizure/frontal-lobe-overview",
+        note: "額葉發作 semiology 與官方臨床影像（免費登入觀看）",
+      },
+    ],
     videos: [
       {
         id: "nfle-1",
@@ -274,6 +326,14 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "與刻板動作（Stereotypies）的核心區別：Tics 起病較晚（多 >4 歲）、具前驅衝動與可短暫自我壓抑、形態隨時間演變（waxing and waning），且常以臉部／頭頸部開始；多數輕度抽動不需藥物，先以衛教減輕家長與學校焦慮，影響生活時可考慮行為治療（CBIT）或藥物。",
     youtubeSearchQuery:
       "motor vocal tics vs stereotypies child neurology clinical video",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Epilepsy Imitators (Movement Disorders)",
+        url: "https://www.epilepsydiagnosis.org/epilepsy-imitators",
+        note: "非癲癇動作障礙與抽動之官方鑑別參考",
+      },
+    ],
     videos: [
       {
         id: "tics-1",
@@ -323,6 +383,14 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "發展完全正常的孩子也可能出現原發性刻板動作（不一定等於自閉症！），評估重點在於社交互動、眼神接觸與語言發展是否正常。與 Tics 相比：Stereotypies 發病更早（<3 歲）、雙側對稱且更有節律、無前驅衝動，且被叫名字或分心時會瞬間停止。",
     youtubeSearchQuery:
       "complex motor stereotypies vs tics pediatric neurology video",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Epilepsy Imitators (Stereotypies)",
+        url: "https://www.epilepsydiagnosis.org/epilepsy-imitators",
+        note: "刻板動作與癲癇發作之官方鑑別影片庫",
+      },
+    ],
     videos: [
       {
         id: "stereotypies-1",
@@ -374,6 +442,14 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "新生兒科與嬰兒室最常需要與新生兒抽搐（Neonatal seizures）鑑別的現象！記住四個床邊鑑別口訣：(1) 刺激誘發（stimulus-sensitive）；(2) 無眼球異常或血氧心跳驟變；(3) 振幅等速非快慢相；(4) 被動屈曲可立刻止住。若震顫頻繁或難以安撫，仍需測血糖與血鈣排除代謝異常。",
     youtubeSearchQuery:
       "neonatal jitteriness vs neonatal seizure clinical examination video",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Epilepsy Imitators (Jitteriness)",
+        url: "https://www.epilepsydiagnosis.org/epilepsy-imitators",
+        note: "收錄新生兒震顫與非癲癇動作之官方臨床鑑別",
+      },
+    ],
     videos: [
       {
         id: "jitteriness-1",
@@ -425,6 +501,14 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
       "新生兒抽搐屬兒科急症，臨床上常表現得非常細微（甚至有電氣臨床分離 electroclinical dissociation），必須盡速檢查血糖、電解質、感染與腦部影像，並以連續腦波（cEEG / aEEG）確認。與良性 Jitteriness 最大差異在於無法被被動屈曲抑制、常伴隨眼球固定偏斜或自律神經變化。",
     youtubeSearchQuery:
       "neonatal seizures subtle focal clonic video EEG pediatric neurology",
+    officialReferences: [
+      {
+        source: "ILAE",
+        label: "ILAE EpilepsyDiagnosis — Neonatal Seizures 官方總覽與影片",
+        url: "https://www.epilepsydiagnosis.org/seizure/neonatal-seizure-overview",
+        note: "ILAE 官方新生兒抽搐分類、EEG 特徵與病患影片（免費登入觀看）",
+      },
+    ],
     videos: [
       {
         id: "neonatal-seizures-1",

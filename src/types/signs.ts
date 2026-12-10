@@ -33,6 +33,13 @@ export interface VideoClip {
   isCustom?: boolean;
 }
 
+export interface OfficialReference {
+  source: "ILAE" | "Neurology" | "AASM" | "PubMed";
+  label: string;
+  url: string;
+  note?: string;
+}
+
 export interface SignEntry {
   id: string;
   name: string;
@@ -45,6 +52,7 @@ export interface SignEntry {
   clinicalPearl: string;
   youtubeSearchQuery: string;
   videos: VideoClip[];
+  officialReferences?: OfficialReference[];
   isCustom?: boolean;
 }
 

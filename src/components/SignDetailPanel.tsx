@@ -348,6 +348,94 @@ export function SignDetailPanel({
         </p>
       </div>
 
+      {/* Authoritative Official Resources (ILAE / Neurology / AASM / PubMed) */}
+      <div className="rounded-2xl border border-paper-border bg-white p-4 shadow-xs lg:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            權威醫學影音與文獻外連（醫師進階查閱）
+          </h3>
+          <span className="text-[11px] text-ink-muted">
+            ILAE · Neurology® · AASM · PubMed
+          </span>
+        </div>
+
+        {sign.officialReferences && sign.officialReferences.length > 0 && (
+          <div className="mb-3 space-y-2">
+            {sign.officialReferences.map((ref) => {
+              const badgeClass =
+                ref.source === "ILAE"
+                  ? "bg-pediatrics text-white"
+                  : ref.source === "AASM"
+                  ? "bg-moss text-paper"
+                  : "bg-terracotta text-white";
+              return (
+                <a
+                  key={`${ref.source}-${ref.url}`}
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start justify-between gap-3 rounded-xl border border-paper-border bg-paper/60 p-3 transition hover:border-pediatrics-border hover:bg-white hover:shadow-xs"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide ${badgeClass}`}
+                      >
+                        {ref.source}
+                      </span>
+                      <span className="text-xs font-semibold text-ink group-hover:text-pediatrics sm:text-sm">
+                        {ref.label}
+                      </span>
+                    </div>
+                    {ref.note && (
+                      <p className="mt-1 text-xs text-ink-muted">{ref.note}</p>
+                    )}
+                  </div>
+                  <ExternalLinkIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted/60 group-hover:text-pediatrics" />
+                </a>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-2">
+          <a
+            href={`https://www.neurology.org/action/doSearch?AllField=${encodeURIComponent(
+              `${sign.name} Teaching Video NeuroImages`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-paper-border bg-paper px-3 py-1.5 text-xs font-medium text-ink transition hover:border-pediatrics-border hover:bg-pediatrics-tint hover:text-pediatrics"
+          >
+            <ExternalLinkIcon className="h-3.5 w-3.5" />
+            Neurology® Teaching Video 檢索
+          </a>
+          <a
+            href={`https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(
+              sign.name
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-paper-border bg-paper px-3 py-1.5 text-xs font-medium text-ink transition hover:border-pediatrics-border hover:bg-pediatrics-tint hover:text-pediatrics"
+          >
+            <ExternalLinkIcon className="h-3.5 w-3.5" />
+            PubMed 文獻檢索
+          </a>
+          {(!sign.officialReferences ||
+            !sign.officialReferences.some((r) => r.source === "ILAE")) && (
+            <a
+              href="https://www.epilepsydiagnosis.org/epilepsy-imitators"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-paper-border bg-paper px-3 py-1.5 text-xs font-medium text-ink transition hover:border-pediatrics-border hover:bg-pediatrics-tint hover:text-pediatrics"
+            >
+              <ExternalLinkIcon className="h-3.5 w-3.5" />
+              ILAE EpilepsyDiagnosis.org
+            </a>
+          )}
+        </div>
+      </div>
+
       {/* Look-alike / Differential Comparisons */}
       {lookAlikes.length > 0 && (
         <div className="rounded-2xl border border-paper-border bg-white p-4 shadow-xs lg:p-5">
