@@ -191,6 +191,20 @@ export function SignsAtlasApp() {
     return counts;
   }, [signs]);
 
+  const handleResetHome = useCallback(() => {
+    setActiveMode("atlas");
+    setQuery("");
+    setSelectedCategory("all");
+    setSelectedSignId("");
+    setMobileDetailOpen(false);
+    pushedMobileHistoryRef.current = false;
+    listScrollYRef.current = 0;
+    updateUrlSignParam(null, "replace");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [updateUrlSignParam]);
+
   const totalVideos = useMemo(
     () => signs.reduce((sum, s) => sum + s.videos.length, 0),
     [signs]
@@ -205,22 +219,27 @@ export function SignsAtlasApp() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handleResetHome}
+            title="回到首頁並重設分類與搜尋"
+            className="group flex cursor-pointer items-center gap-3 rounded-xl text-left transition hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-pediatrics/40"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/column-pediatrics-icon.svg"
               alt="兒科醫學議題圖示"
-              className="h-10 w-10 shrink-0"
+              className="h-10 w-10 shrink-0 transition group-hover:scale-[1.03]"
             />
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-ink">
+              <h1 className="text-lg font-bold tracking-tight text-ink transition group-hover:text-pediatrics">
                 Medical Signs Atlas
               </h1>
               <p className="text-xs tabular-nums text-ink-muted">
-                兒科與小兒神經臨床徵象影像圖譜 · {signs.length} 個徵象 · {totalVideos} 支影片
+                兒科與小兒神經臨床徵象影像圖譜 · {signs.length} 個徵象 · {totalVideos} 支 YouTube 公開影片
               </p>
             </div>
-          </div>
+          </button>
 
           {/* Mode Switcher */}
           <nav
@@ -557,7 +576,9 @@ export function SignsAtlasApp() {
           </div>
           <div className="space-y-1 text-xs text-ink-muted sm:text-right">
             <p className="font-medium text-ink">彎腰到孩子的高度看世界</p>
-            <p>本圖譜僅供醫學教學與臨床學習參考，不取代個別醫師之當面評估。</p>
+            <p>
+              本圖譜收錄之示範影片皆為 YouTube 公開影片，版權歸原頻道所有；內容僅供醫學教學與臨床學習參考，不取代個別醫師之當面評估。
+            </p>
           </div>
         </div>
       </footer>
