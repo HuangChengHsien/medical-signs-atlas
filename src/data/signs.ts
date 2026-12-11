@@ -330,7 +330,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
       {
         name: "Spinal Muscular Atrophy",
         zhName: "脊髓性肌肉萎縮症",
-        aliases: ["SMA", "Cerebral Palsy"],
+        aliases: ["SMA", "Werdnig-Hoffmann disease"],
       },
     ],
     categories: ["neurodevelopment", "pediatrics"],
@@ -364,7 +364,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
     id: "setting-sun-sign",
     name: "Setting-Sun Sign",
     zhName: "落日眼徵象",
-    aliases: ["Sunset eyes", "Sunsetting eyes", "Parinaud sign"],
+    aliases: ["Sunset eyes", "Sunsetting eyes"],
     conditions: [
       {
         name: "Hydrocephalus",
@@ -683,7 +683,6 @@ export const INITIAL_SIGNS: SignEntry[] = [
       "Inverted comma",
       "Horizontal suspension",
       "Rag doll posture",
-      "Landau suspension",
       "倒逗號姿勢",
     ],
     conditions: [
@@ -755,7 +754,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
       {
         name: "Frontal Lobe Lesion (Reappearance)",
         zhName: "額葉病變（成人重新出現）",
-        aliases: ["cerebral palsy", "腦性麻痺"],
+        aliases: ["frontal release sign", "額葉釋放徵象"],
       },
     ],
     categories: ["neurodevelopment", "pediatrics", "neurological-exam"],
@@ -789,7 +788,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
     id: "plantar-grasp",
     name: "Plantar Grasp Reflex",
     zhName: "腳掌抓握反射",
-    aliases: ["Plantar reflex", "Foot grasp reflex"],
+    aliases: ["Plantar grasp", "Foot grasp reflex"],
     conditions: [
       {
         name: "Normal Infant Primitive Reflex",
@@ -891,8 +890,8 @@ export const INITIAL_SIGNS: SignEntry[] = [
         zhName: "正常新生兒原始反射",
       },
       {
-        name: "Neurodevelopmental Red Flag (Persistent > 6 mo)",
-        zhName: "發展警兆（6–7 個月仍殘留）",
+        name: "Neurodevelopmental Red Flag (Stepping persistent > 3-4 mo)",
+        zhName: "發展警兆（踏步反射 3–4 個月後仍殘留）",
         aliases: ["cerebral palsy", "腦性麻痺", "發展遲緩"],
       },
     ],
@@ -902,7 +901,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
     positiveFinding:
       "足背觸及桌緣時會屈膝抬腳跨上桌面；足底觸地時會出現交替向前跨步的反射動作。",
     clinicalPearl:
-      "正常於出生 1 個月後變弱、約 6 週消失（並於 8–12 個月轉化為主動學步行為）。若 6–7 個月大仍持續存在縮腳／踏步反射，屬於明確的神經發展警兆（red flag）。",
+      "踏步反射正常於出生 1 個月後變弱、約 2 個月消失（並於 8–12 個月轉化為主動學步行為）；縮腳反應（placing）屬正常姿勢反應，可持續較久，不應單獨視為異常。若踏步反射 3–4 個月後仍明顯持續（尤其合併剪刀腳、尖足或張力增高），需評估上運動神經元病灶。",
     youtubeSearchQuery: "stepping placing reflex newborn pediatric exam",
     videos: [
       {
@@ -930,7 +929,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
     aliases: ["STNR", "Crawling reflex", "Symmetrical tonic neck reflex"],
     conditions: [
       {
-        name: "Neurodevelopmental Red Flag (Persistent > 6-7 mo)",
+        name: "Neurodevelopmental Red Flag (Persistent > 12 mo)",
         zhName: "發展警兆（原始反射殘留）",
         aliases: ["developmental delay", "發展遲緩"],
       },
@@ -946,7 +945,7 @@ export const INITIAL_SIGNS: SignEntry[] = [
     positiveFinding:
       "第一階段（抬頭背屈）：雙上肢伸直、雙下肢屈曲；第二階段（低頭腹屈）：雙上肢屈曲、雙下肢伸直。",
     clinicalPearl:
-      "在《神經發育評估》中，6–7 個月後若仍持續存在強烈 STNR（常與 Moro、placing reflex 並列）屬於神經發展警兆，會妨礙四點跪爬（crawling）與上下肢獨立協調，常見於痙攣型腦性麻痺。",
+      "在《神經發育評估》中，STNR 正常約 4–6 個月出現、8–12 個月整合消失；若 12 個月後仍持續存在強烈 STNR 屬於神經發展警兆，會妨礙四點跪爬（crawling）與上下肢獨立協調，常見於痙攣型腦性麻痺。",
     youtubeSearchQuery: "symmetric tonic neck reflex STNR infant exam",
     videos: [
       {
@@ -1100,6 +1099,22 @@ export const INITIAL_SIGNS: SignEntry[] = [
         channel: "Jayme Bertelli",
         startSeconds: 7,
         note: "蓋臉（毛巾）試驗實拍：右側產傷臂神經叢麻痺嬰兒僅以健側手移除布巾、患側上肢不動（Bertelli towel test；葡萄牙語）",
+      },
+      {
+        id: "cloth-face-normal-6m",
+        youtubeId: "ER_Q5WRg3Wo",
+        title: "【生後6ヶ月】赤ちゃんの顔に布をかけてみた結果…⁉︎",
+        channel: "けいちゃん",
+        startSeconds: 0,
+        note: "正常發展對照：6 個月嬰兒臉上蓋布後的移除反應（家長居家拍攝；日語）",
+      },
+      {
+        id: "cloth-face-normal-5m",
+        youtubeId: "esp2QhZ5Ovg",
+        title: "【ハンカチテスト】",
+        channel: "つむぎ徒然ちゃんねる",
+        startSeconds: 0,
+        note: "正常發展對照：5 個半月嬰兒手帕試驗（家長居家拍攝；日語）",
       },
     ],
   },

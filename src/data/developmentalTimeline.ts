@@ -58,8 +58,8 @@ export const DEVELOPMENTAL_TIMELINE_ITEMS: DevelopmentalReflexItem[] = [
     appearMonth: 0,
     transitionMonth: 1.5,
     disappearMonth: 2,
-    ageWindowLabel: "出生 → 約 2 個月消失",
-    redFlagNote: "新生兒期完全缺如可能提示低張力或神經肌肉異常；>3–4 個月持續存在需評估上運動神經元病灶。",
+    ageWindowLabel: "踏步：出生 → 約 2 個月消失（縮腳反應可持續）",
+    redFlagNote: "新生兒期完全缺如可能提示低張力或神經肌肉異常；踏步反射 >3–4 個月持續存在需評估上運動神經元病灶。",
   },
   {
     signId: "ankle-clonus",

@@ -319,7 +319,7 @@ export const SLEEP_PAROXYSMAL_SIGNS: SignEntry[] = [
     ],
     categories: ["sleep-paroxysmal", "movement-disorders", "pediatrics"],
     elicitation:
-      "多於 4–8 歲起病，僅於清醒時明顯，在焦慮、壓力、疲倦、興奮或放鬆看螢幕時常加重；可詢問較大孩童發作前是否有局部緊繃或發癢等「前驅衝動（premonitory urge）」。",
+      "多於 4–8 歲起病，以清醒時為主（睡眠中減少但仍可能出現），在焦慮、壓力、疲倦、興奮或放鬆看螢幕時常加重；可詢問較大孩童發作前是否有局部緊繃或發癢等「前驅衝動（premonitory urge）」。",
     positiveFinding:
       "突發、短暫、不規則且可隨時間變換部位的動作（眨眼、皺鼻、歪嘴、聳肩、甩頭）或聲音（清喉嚨、吸鼻子、咳嗽聲）；孩童通常能短暫靠意志壓抑，但壓抑後常有反彈感。",
     clinicalPearl:

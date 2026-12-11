@@ -89,7 +89,7 @@ export const AGE_EXAM_DOMAINS: AgeExamDomain[] = [
         {
           label: "早期不對稱警訊",
           detail:
-            "24 個月前出現明確慣用手（如跨越中線抓物）屬異常，可搭配蓋臉試驗篩檢早期偏癱。",
+            "12 個月前（至遲 18 個月前）出現明確慣用手（如總是跨越中線用同一手抓物）屬異常，可搭配蓋臉試驗篩檢早期偏癱。",
           signIds: ["cloth-on-face"],
         },
         {
@@ -179,7 +179,7 @@ export const AGE_EXAM_DOMAINS: AgeExamDomain[] = [
       neonate: [
         {
           label: "洋娃娃眼反應（Doll's-eye）",
-          detail: "28–32 週早產兒易見，36 週後正常清醒嬰兒應逐漸消失。",
+          detail: "早產兒與足月新生兒皆清楚可見，是新生兒評估水平眼球運動（CN III／VI）的標準方法；生後數週至 2–3 個月隨視覺固視成熟逐漸被抑制。",
           signIds: ["dolls-eye-oculocephalic"],
         },
         {

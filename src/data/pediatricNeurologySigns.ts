@@ -147,24 +147,7 @@ export const PEDIATRIC_NEUROLOGY_SIGNS: SignEntry[] = [
     clinicalPearl:
       "單一軟性神經徵兆在幼童期可能是正常成熟過程的一部分，缺乏明確解剖定位價值；但若多項持續至學齡後期仍明顯，常反映神經網路成熟遲緩或發展協調困難。",
     youtubeSearchQuery: "soft neurological signs pediatric examination mirror movements",
-    videos: [
-      {
-        id: "soft-neurologic-signs-1",
-        youtubeId: "nDgKwgvuUPY",
-        title: "Pediatric Neurologic Exam: Normal 6-Month Old",
-        channel: "Eccles Health Sciences Library Digital Publishing",
-        startSeconds: 0,
-        note: "軟性神經徵兆臨床示範與檢查重點",
-      },
-      {
-        id: "soft-neurologic-signs-2",
-        youtubeId: "XSS0GibDyBk",
-        title: "Pediatric-Neuro Exam 6 month: Postural Reflexes - Landau",
-        channel: "onlinemedicalvideo",
-        startSeconds: 0,
-        note: "軟性神經徵兆延伸教學與案例解析",
-      },
-    ],
+    videos: [],
   },
   {
     id: "umn-pyramidal-signs",
@@ -485,14 +468,6 @@ export const PEDIATRIC_NEUROLOGY_SIGNS: SignEntry[] = [
         startSeconds: 0,
         note: "肛門眨眼反射臨床示範與檢查重點",
       },
-      {
-        id: "anal-wink-2",
-        youtubeId: "94AsddD1D24",
-        title: "Anal reflex",
-        channel: "VetLogic",
-        startSeconds: 0,
-        note: "肛門眨眼反射延伸教學與案例解析",
-      },
     ],
   },
 
@@ -537,14 +512,6 @@ export const PEDIATRIC_NEUROLOGY_SIGNS: SignEntry[] = [
         channel: "Medical Education | Dr John Kiel",
         startSeconds: 0,
         note: "熊貓眼（眼眶周圍瘀斑）臨床示範與檢查重點",
-      },
-      {
-        id: "raccoon-eyes-2",
-        youtubeId: "27ueytXkb2I",
-        title: "Battle Sign: basilar skull fracture",
-        channel: "Nurse Gwenny",
-        startSeconds: 0,
-        note: "熊貓眼（眼眶周圍瘀斑）延伸教學與案例解析",
       },
     ],
   },
@@ -914,14 +881,6 @@ export const PEDIATRIC_NEUROLOGY_SIGNS: SignEntry[] = [
     youtubeSearchQuery: "Franceschetti oculodigital sign Leber congenital amaurosis",
     videos: [
       {
-        id: "franceschetti-oculodigital-sign-1",
-        youtubeId: "Kft4j-Xp-fQ",
-        title: "Daniel de Boer Discusses His Company's Focus on Leber Congenital Amaurosis",
-        channel: "CheckRare",
-        startSeconds: 0,
-        note: "弗朗切斯凱蒂眼指徵臨床示範與檢查重點",
-      },
-      {
         id: "franceschetti-oculodigital-sign-2",
         youtubeId: "eGWQPkrgRnQ",
         title: "Leber’s Congenital Amaurosis Overview",
@@ -1228,7 +1187,7 @@ export const PEDIATRIC_NEUROLOGY_SIGNS: SignEntry[] = [
       {
         name: "Kernicterus (Bilirubin Encephalopathy)",
         zhName: "核黃疸（膽紅素腦病變）",
-        aliases: ["acute bilirubin encephalopathy", "tetanus", "破傷風"],
+        aliases: ["acute bilirubin encephalopathy", "BIND"],
       },
     ],
     categories: [
@@ -1559,7 +1518,7 @@ export const PEDIATRIC_NEUROLOGY_SIGNS: SignEntry[] = [
       {
         name: "Sturge-Weber Syndrome",
         zhName: "史特奇-韋伯症候群",
-        aliases: ["SWS", "葡萄酒色斑", "hemifacial hemangioma"],
+        aliases: ["SWS", "葡萄酒色斑", "facial capillary malformation"],
       },
     ],
     categories: ["neurocutaneous-cranial", "pediatrics", "neurodevelopment"],
@@ -2104,6 +2063,16 @@ export const PEDIATRIC_NEUROLOGY_SIGNS: SignEntry[] = [
     clinicalPearl:
       "SWI 對去氧血紅素與血液分解產物極為敏感，相較傳統 T1/T2 序列能更早期且清晰地偵測深層腦靜脈血栓、擴張的髓質靜脈以及伴隨的靜脈性出血。",
     youtubeSearchQuery: "iris sign SWI MRI deep cerebral venous thrombosis",
+    externalFigures: [
+      {
+        id: "iris-sign-fig-1",
+        platform: "instagram",
+        postId: "DcaD84WlU7d",
+        author: "dr.adeel.neurosurgery",
+        caption:
+          "SWI（SWAN）影像判讀題：上矢狀竇與直竇血栓，自腦室邊緣放射進入腦室周圍白質的扇形線狀低訊號，形成 iris sign（附示意圖）",
+      },
+    ],
     videos: [
       {
         id: "iris-sign-1",

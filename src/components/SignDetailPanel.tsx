@@ -348,6 +348,45 @@ export function SignDetailPanel({
         </p>
       </div>
 
+      {/* External image figures via official platform embed (not re-hosted) */}
+      {sign.externalFigures && sign.externalFigures.length > 0 && (
+        <div className="rounded-2xl border border-paper-border bg-white p-4 shadow-xs lg:p-5">
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            影像圖例（外部嵌入）
+          </h3>
+          <div className="flex flex-wrap gap-4">
+            {sign.externalFigures.map((fig) => {
+              const postUrl = `https://www.instagram.com/p/${fig.postId}/`;
+              return (
+                <figure key={fig.id} className="w-full max-w-[420px]">
+                  <div className="overflow-hidden rounded-xl border border-paper-border bg-paper">
+                    <iframe
+                      src={`${postUrl}embed/`}
+                      title={fig.caption}
+                      loading="lazy"
+                      className="h-[680px] w-full border-0"
+                      scrolling="no"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-xs leading-relaxed text-ink-muted">
+                    {fig.caption}
+                    <a
+                      href={postUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-1 inline-flex items-center gap-1 font-medium text-pediatrics hover:underline"
+                    >
+                      來源：@{fig.author}
+                      <ExternalLinkIcon className="h-3 w-3" />
+                    </a>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Authoritative Official Resources (ILAE / Neurology / AASM / PubMed) */}
       <div className="rounded-2xl border border-paper-border bg-white p-4 shadow-xs lg:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

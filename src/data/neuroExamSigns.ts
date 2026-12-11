@@ -73,7 +73,7 @@ export const NEURO_EXAM_SIGNS: SignEntry[] = [
     elicitation:
       "握住新生兒前臂固定，輕柔將手掌向腹側（前臂內側）屈曲，測量大魚際肌與前臂腹側之間形成的夾角（切勿旋轉手腕）。",
     positiveFinding:
-      "早產兒因關節囊與腕部張力較鬆，夾角常達 60°–90°；足月成熟新生兒手腕可完全折平貼近前臂（夾角達 0°）。",
+      "早產兒腕部被動屈曲的柔軟度尚未成熟，夾角常達 60°–90°（極早產可 >90°）；足月成熟新生兒手腕可完全折平貼近前臂（夾角達 0°）。",
     clinicalPearl:
       "為 New Ballard Score 評估早產兒妊娠週數的六大神經肌肉指標之一，適合於出生後 24–48 小時內在嬰兒安靜清醒狀態評估。",
     youtubeSearchQuery: "square window sign Ballard score newborn exam",
@@ -385,14 +385,6 @@ export const NEURO_EXAM_SIGNS: SignEntry[] = [
     youtubeSearchQuery: "suprapubic extensor reflex newborn primitive reflexes",
     videos: [
       {
-        id: "suprapubic-extensor-reflex-1",
-        youtubeId: "KvLCm_J0fsM",
-        title: "Crossed Extension Reflex",
-        channel: "Nicole Edmonds",
-        startSeconds: 0,
-        note: "恥骨上伸張反射臨床示範與檢查重點",
-      },
-      {
         id: "suprapubic-extensor-reflex-2",
         youtubeId: "0vrdkzOnGgo",
         title: "Newborn Reflexes:  The Power of Your Newborn",
@@ -420,7 +412,7 @@ export const NEURO_EXAM_SIGNS: SignEntry[] = [
     ],
     categories: ["neurodevelopment", "pediatrics", "neurological-exam"],
     elicitation:
-      "嬰兒仰臥，檢查者將一側下肢被動完全屈曲（或伸直固定並刺激同側足底），觀察對側下肢的反應。",
+      "嬰兒仰臥，檢查者壓住一側膝部使該下肢伸直固定，再搔刮或按壓同側足底，觀察對側下肢的反應。",
     positiveFinding:
       "對側下肢隨之出現反射性伸直、大腿內收與內旋（有時伴隨腳趾張開並朝受刺激側推開）。",
     clinicalPearl:
@@ -926,14 +918,6 @@ export const NEURO_EXAM_SIGNS: SignEntry[] = [
         channel: "Mostafa Mohamed",
         startSeconds: 0,
         note: "炫光反射與威脅眨眼反射臨床示範與檢查重點",
-      },
-      {
-        id: "dazzle-blink-threat-reflex-2",
-        youtubeId: "oz-3eYoLCxg",
-        title: "Practical Ophthalmoscopy. The Neurological Examination",
-        channel: "CPD Solutions",
-        startSeconds: 0,
-        note: "炫光反射與威脅眨眼反射延伸教學與案例解析",
       },
     ],
   },

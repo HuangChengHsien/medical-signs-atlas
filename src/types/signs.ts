@@ -40,6 +40,15 @@ export interface OfficialReference {
   note?: string;
 }
 
+/** Third-party image post shown through the platform's official embed (never re-hosted). */
+export interface ExternalFigure {
+  id: string;
+  platform: "instagram";
+  postId: string;
+  author: string;
+  caption: string;
+}
+
 export interface SignEntry {
   id: string;
   name: string;
@@ -53,6 +62,7 @@ export interface SignEntry {
   youtubeSearchQuery: string;
   videos: VideoClip[];
   officialReferences?: OfficialReference[];
+  externalFigures?: ExternalFigure[];
   isCustom?: boolean;
 }
 
