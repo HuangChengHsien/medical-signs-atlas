@@ -1092,7 +1092,16 @@ export const INITIAL_SIGNS: SignEntry[] = [
     clinicalPearl:
       "1 歲以前不應出現固定慣用手！6–7 個月若只用單手反應、另一手拳握無法張開，須高度懷疑偏癱型腦性麻痺（hemiplegic CP）或周產期腦中風（perinatal stroke）。（限清醒評估時使用，切勿於睡眠時覆蓋臉部。）",
     youtubeSearchQuery: "early hand preference hemiplegic cerebral palsy infant",
-    videos: [],
+    videos: [
+      {
+        id: "cloth-face-bertelli",
+        youtubeId: "LGuqabyywTM",
+        title: "Teste da toalha para avaliação da paralisia obstétrica",
+        channel: "Jayme Bertelli",
+        startSeconds: 7,
+        note: "蓋臉（毛巾）試驗實拍：右側產傷臂神經叢麻痺嬰兒僅以健側手移除布巾、患側上肢不動（Bertelli towel test；葡萄牙語）",
+      },
+    ],
   },
   {
     id: "buttress-response",

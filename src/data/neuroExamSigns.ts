@@ -1005,6 +1005,14 @@ export const NEURO_EXAM_SIGNS: SignEntry[] = [
         startSeconds: 0,
         note: "斜偏視（垂直眼位偏斜）臨床示範與檢查重點",
       },
+      {
+        id: "skew-deviation-2",
+        youtubeId: "zgqCXef-qPs",
+        title: "Positive Test of Skew",
+        channel: "Peter Johns",
+        startSeconds: 0,
+        note: "小腦中風病人床邊交替遮蓋：移開遮蓋的眼睛出現垂直再固視（陽性 test of skew）",
+      },
     ],
   },
   {
